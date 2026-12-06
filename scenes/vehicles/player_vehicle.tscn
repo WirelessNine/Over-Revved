@@ -13,19 +13,20 @@ motion_mode = 1
 script = ExtResource("1_fwyn6")
 
 [node name="Body" type="Sprite2D" parent="." unique_id=1381923067]
+unique_name_in_owner = true
 texture = ExtResource("1_nlw5g")
 
 [node name="LeftWheel" type="Sprite2D" parent="Body" unique_id=803259696]
+unique_name_in_owner = true
 show_behind_parent = true
 position = Vector2(-13, -19)
-rotation = 6.2831855
 texture = ExtResource("2_i0xrt")
 offset = Vector2(1, 0)
 
 [node name="RightWheel" type="Sprite2D" parent="Body" unique_id=1481234698]
+unique_name_in_owner = true
 show_behind_parent = true
 position = Vector2(14, -19)
-rotation = 6.2831855
 texture = ExtResource("2_i0xrt")
 offset = Vector2(-1, 0)
 

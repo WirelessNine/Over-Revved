@@ -1,0 +1,11 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://dxe2rbfbxbact"]
+
+[ext_resource type="Texture2D" uid="uid://d1h1hw1xx0qq0" path="res://project_template/assets/spritesheets/default_theme.png" id="1_pccfx"]
+
+[resource]
+texture = ExtResource("1_pccfx")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+region_rect = Rect2(48, 0, 16, 16)

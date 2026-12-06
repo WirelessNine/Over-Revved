@@ -1,0 +1,98 @@
+{
+	"categories": [
+		{
+			"uuid": "e8e529e5-c25d-49d4-9b17-ec7629d5caac",
+			"title": "Task",
+			"color": "ff79c6"
+		}
+	],
+	"stages": [
+		{
+			"uuid": "f8860795-496e-4a22-9c69-8ee7c96ac140",
+			"title": "Todo",
+			"tasks": [
+				"3f4152db-7d4f-48ae-aac2-01c7c5418775",
+				"06b0a11e-2aca-4d1b-8c13-b107d45cf4e2",
+				"2031e1b4-04a6-4d6d-b36f-aec4a16fbc44",
+				"c41d6e3e-ee9a-4d87-a46a-219569885e01",
+				"145e1816-451a-411c-96fe-1bb63014c409",
+				"e68ad5a2-76e6-46a9-93a2-bb888621c304",
+				"d51c1e58-f50c-4b81-b216-a24a6c456f3c"
+			]
+		},
+		{
+			"uuid": "155b1aa9-1a26-4184-8f78-f88fd796ed73",
+			"title": "Doing",
+			"tasks": []
+		},
+		{
+			"uuid": "613b27a0-4d54-45a6-8ae2-1457b1e73ce1",
+			"title": "Done",
+			"tasks": []
+		}
+	],
+	"tasks": [
+		{
+			"uuid": "3f4152db-7d4f-48ae-aac2-01c7c5418775",
+			"title": "Add player vehicle",
+			"description": "",
+			"category": "e8e529e5-c25d-49d4-9b17-ec7629d5caac",
+			"steps": []
+		},
+		{
+			"uuid": "06b0a11e-2aca-4d1b-8c13-b107d45cf4e2",
+			"title": "Rotate wheels based on direction",
+			"description": "",
+			"category": "e8e529e5-c25d-49d4-9b17-ec7629d5caac",
+			"steps": []
+		},
+		{
+			"uuid": "2031e1b4-04a6-4d6d-b36f-aec4a16fbc44",
+			"title": "Rotate body based on direction",
+			"description": "",
+			"category": "e8e529e5-c25d-49d4-9b17-ec7629d5caac",
+			"steps": []
+		},
+		{
+			"uuid": "c41d6e3e-ee9a-4d87-a46a-219569885e01",
+			"title": "Make car move with A/D",
+			"description": "",
+			"category": "e8e529e5-c25d-49d4-9b17-ec7629d5caac",
+			"steps": []
+		},
+		{
+			"uuid": "145e1816-451a-411c-96fe-1bb63014c409",
+			"title": "Make car accelerate with W",
+			"description": "",
+			"category": "e8e529e5-c25d-49d4-9b17-ec7629d5caac",
+			"steps": []
+		},
+		{
+			"uuid": "e68ad5a2-76e6-46a9-93a2-bb888621c304",
+			"title": "Add infinite scrolling road",
+			"description": "",
+			"category": "e8e529e5-c25d-49d4-9b17-ec7629d5caac",
+			"steps": []
+		},
+		{
+			"uuid": "d51c1e58-f50c-4b81-b216-a24a6c456f3c",
+			"title": "Make road scroll based on car speed",
+			"description": "",
+			"category": "e8e529e5-c25d-49d4-9b17-ec7629d5caac",
+			"steps": []
+		}
+	],
+	"layout": {
+		"columns": [
+			[
+				"f8860795-496e-4a22-9c69-8ee7c96ac140"
+			],
+			[
+				"155b1aa9-1a26-4184-8f78-f88fd796ed73"
+			],
+			[
+				"613b27a0-4d54-45a6-8ae2-1457b1e73ce1"
+			]
+		]
+	}
+}

@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cysunmemdc62f"]
+
+[ext_resource type="Script" uid="uid://bwmfgakmjoxqo" path="res://scenes/vehicles/obstacle_vehicle.gd" id="1_cs6e0"]
+[ext_resource type="Texture2D" uid="uid://dtn3nedsq6owo" path="res://resources/textures/vehicles/pink_car_02.tres" id="2_cs6e0"]
+[ext_resource type="Texture2D" uid="uid://cwdutpoa7mpgf" path="res://resources/textures/vehicles/orange_car_02.tres" id="4_ks8fp"]
+[ext_resource type="Texture2D" uid="uid://cbc061kqobt3k" path="res://resources/textures/vehicles/green_car_02.tres" id="5_ks8fp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hwcaa"]
+size = Vector2(24, 65)
+
+[node name="LargeCar" type="Area2D" unique_id=395777056 node_paths=PackedStringArray("sprite")]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_cs6e0")
+variants = Array[AtlasTexture]([ExtResource("2_cs6e0"), ExtResource("5_ks8fp"), ExtResource("4_ks8fp")])
+sprite = NodePath("Sprite")
+min_speed = 450.0
+max_speed = 800.0
+metadata/_custom_type_script = "uid://bwmfgakmjoxqo"
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=281917214]
+texture = ExtResource("5_ks8fp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1865078653]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_hwcaa")

@@ -8,9 +8,14 @@ extends Node
 
 @onready var player_vehicle: Player2D = %PlayerVehicle
 
+var active_vehicles: Array[ObstacleVehicle]
 
-func _physics_process(_delta: float) -> void:
+
+func _physics_process(delta: float) -> void:
 	set_parallax_speed(player_vehicle.speed)
+
+	for x: ObstacleVehicle in active_vehicles:
+		x.position.y += (x.speed + player_vehicle.speed) * delta
 
 
 func set_parallax_speed(value: float) -> void:

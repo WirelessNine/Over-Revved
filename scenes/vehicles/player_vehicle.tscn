@@ -19,16 +19,16 @@ texture = ExtResource("1_nlw5g")
 [node name="LeftWheel" type="Sprite2D" parent="Body" unique_id=803259696]
 unique_name_in_owner = true
 show_behind_parent = true
-position = Vector2(-13, -19)
+position = Vector2(-15, -22)
 texture = ExtResource("2_i0xrt")
-offset = Vector2(1, 0)
+offset = Vector2(3, 0)
 
 [node name="RightWheel" type="Sprite2D" parent="Body" unique_id=1481234698]
 unique_name_in_owner = true
 show_behind_parent = true
-position = Vector2(14, -19)
+position = Vector2(16, -22)
 texture = ExtResource("2_i0xrt")
-offset = Vector2(-1, 0)
+offset = Vector2(-3, 0)
 
 [node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=1870529958]
 position = Vector2(0.5, -4.5)

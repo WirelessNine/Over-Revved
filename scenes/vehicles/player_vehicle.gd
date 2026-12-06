@@ -1,8 +1,16 @@
+class_name Player2D
 extends CharacterBody2D
 
 const STEER_SPEED: float = 400.0
 const STEER_TURN_FORCE: float = 8.0
 const STEER_RETURN_FORCE: float = 12.0
+
+const MIN_STEER_SPEED: float = 400.0
+const REDUCED_STEERING_RATE: float = 1.5
+
+const ACCEL_MAX_SPEED: float = 1200.0
+const ACCEL_RATE: float = 300.0
+const DEACCEL_RATE: float = 0.8
 
 const WHEEL_TURN_SPEED: float = 15.0
 const BODY_TURN_SPEED: float = 5.0
@@ -11,6 +19,8 @@ const WHEEL_MAX_ANGLE: float = 32.0
 const BODY_MAX_ANGLE: float = 22.0
 
 var steer_direction: float = 0.0
+var steer_force: float = 0.0
+var speed: float
 
 @onready var body: Sprite2D = %Body
 @onready var left_wheel: Sprite2D = %LeftWheel
@@ -18,18 +28,46 @@ var steer_direction: float = 0.0
 
 
 func _physics_process(delta: float) -> void:
-	steer_direction = Input.get_axis(&"left", &"right")
-
-	var force: float = STEER_TURN_FORCE if not steer_direction == 0.0 else STEER_RETURN_FORCE
-	var move_weight: float = 1.0 - exp(-force * delta)
-
-	var target_velocity_x: float = steer_direction * STEER_SPEED
-	velocity.x = lerpf(velocity.x, target_velocity_x, move_weight)
+	_handle_acceleration(delta)
+	_handle_steering(delta)
+	_handle_visuals(delta)
 
 	move_and_slide()
 
+
+func _handle_steering(delta: float) -> void:
+	steer_direction = Input.get_axis(&"left", &"right")
+
+	var steer_factor: float = 0.0
+
+	if speed > 0.0:
+		var speed_ratio: float = clampf(speed / MIN_STEER_SPEED, 0.0, 1.0)
+		steer_factor = pow(speed_ratio, REDUCED_STEERING_RATE)
+
+	steer_force = steer_factor * steer_direction
+
+	var turn_force: float = STEER_TURN_FORCE if not steer_force == 0.0 else STEER_RETURN_FORCE
+	var turn_weight: float = 1.0 - exp(-turn_force * delta)
+
+	var target_velocity_x: float = steer_force * STEER_SPEED
+	velocity.x = lerpf(velocity.x, target_velocity_x, turn_weight)
+
+
+func _handle_acceleration(delta: float) -> void:
+	var is_accelerating: bool = Input.is_action_pressed(&"forward")
+
+	if is_accelerating:
+		speed += ACCEL_RATE * delta
+		speed = clampf(speed, 0.0, ACCEL_MAX_SPEED)
+	else:
+		speed *= exp(-DEACCEL_RATE * delta)
+		if speed < 35.0:
+			speed = 0.0
+
+
+func _handle_visuals(delta: float) -> void:
 	var target_wheel_rotation: float = steer_direction * deg_to_rad(WHEEL_MAX_ANGLE)
-	var target_body_rotation: float = steer_direction * deg_to_rad(BODY_MAX_ANGLE)
+	var target_body_rotation: float = steer_force * deg_to_rad(BODY_MAX_ANGLE)
 
 	var wheel_weight: float = 1.0 - exp(-WHEEL_TURN_SPEED * delta)
 	var body_weight: float = 1.0 - exp(-BODY_TURN_SPEED * delta)

@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://byavwjynldan"]
 
+[ext_resource type="Script" uid="uid://cligj8bo5vrom" path="res://scenes/vehicles/player_vehicle.gd" id="1_fwyn6"]
 [ext_resource type="Texture2D" uid="uid://5w25ljfeitsj" path="res://resources/textures/vehicles/player_vehicle.tres" id="1_nlw5g"]
 [ext_resource type="Texture2D" uid="uid://dehi2he4qyn5c" path="res://resources/textures/vehicles/wheel.tres" id="2_i0xrt"]
 
@@ -8,6 +9,8 @@ size = Vector2(31, 71)
 
 [node name="PlayerVehicle" type="CharacterBody2D" unique_id=1237179473]
 collision_layer = 2
+motion_mode = 1
+script = ExtResource("1_fwyn6")
 
 [node name="Body" type="Sprite2D" parent="." unique_id=1381923067]
 texture = ExtResource("1_nlw5g")

@@ -11,13 +11,13 @@
 			"uuid": "f8860795-496e-4a22-9c69-8ee7c96ac140",
 			"title": "Todo",
 			"tasks": [
-				"3f4152db-7d4f-48ae-aac2-01c7c5418775",
 				"06b0a11e-2aca-4d1b-8c13-b107d45cf4e2",
 				"2031e1b4-04a6-4d6d-b36f-aec4a16fbc44",
 				"c41d6e3e-ee9a-4d87-a46a-219569885e01",
 				"145e1816-451a-411c-96fe-1bb63014c409",
 				"e68ad5a2-76e6-46a9-93a2-bb888621c304",
-				"d51c1e58-f50c-4b81-b216-a24a6c456f3c"
+				"d51c1e58-f50c-4b81-b216-a24a6c456f3c",
+				"0eed7798-a2cc-4328-8ecb-ba7e9d8d8166"
 			]
 		},
 		{
@@ -28,7 +28,9 @@
 		{
 			"uuid": "613b27a0-4d54-45a6-8ae2-1457b1e73ce1",
 			"title": "Done",
-			"tasks": []
+			"tasks": [
+				"3f4152db-7d4f-48ae-aac2-01c7c5418775"
+			]
 		}
 	],
 	"tasks": [
@@ -77,6 +79,13 @@
 		{
 			"uuid": "d51c1e58-f50c-4b81-b216-a24a6c456f3c",
 			"title": "Make road scroll based on car speed",
+			"description": "",
+			"category": "e8e529e5-c25d-49d4-9b17-ec7629d5caac",
+			"steps": []
+		},
+		{
+			"uuid": "0eed7798-a2cc-4328-8ecb-ba7e9d8d8166",
+			"title": "Credit marcusvh for cars",
 			"description": "",
 			"category": "e8e529e5-c25d-49d4-9b17-ec7629d5caac",
 			"steps": []

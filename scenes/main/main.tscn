@@ -1,3 +1,10 @@
 [gd_scene format=3 uid="uid://cagoyj0d2o28a"]
 
+[ext_resource type="PackedScene" uid="uid://byavwjynldan" path="res://scenes/vehicles/player_vehicle.tscn" id="1_hyk8p"]
+
 [node name="Main" type="Node" unique_id=1799291178]
+
+[node name="PlayerVehicle" parent="." unique_id=377515778 instance=ExtResource("1_hyk8p")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=105440077]
+position = Vector2(0, -100)

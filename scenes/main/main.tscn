@@ -1,10 +1,157 @@
 [gd_scene format=3 uid="uid://cagoyj0d2o28a"]
 
 [ext_resource type="PackedScene" uid="uid://byavwjynldan" path="res://scenes/vehicles/player_vehicle.tscn" id="1_hyk8p"]
+[ext_resource type="Texture2D" uid="uid://ctp6nfbjel5dk" path="res://resources/textures/environment/road_middle.tres" id="2_iuonh"]
+[ext_resource type="Texture2D" uid="uid://cp3230llj423f" path="res://resources/textures/environment/road_left.tres" id="2_l3cfh"]
+[ext_resource type="Texture2D" uid="uid://cskf775xxv2bm" path="res://resources/textures/environment/road_right.tres" id="4_6q06x"]
+[ext_resource type="Texture2D" uid="uid://bjt7c6al3ntch" path="res://resources/textures/environment/grass.tres" id="4_ow5a4"]
+[ext_resource type="Texture2D" uid="uid://by3gw5mw82a1f" path="res://resources/textures/environment/fence_right.tres" id="5_ow5a4"]
+[ext_resource type="Texture2D" uid="uid://8b1hwhw3ryc7" path="res://resources/textures/environment/fence_left.tres" id="6_hujxm"]
+[ext_resource type="Texture2D" uid="uid://r00lt81grael" path="res://resources/textures/environment/tree.tres" id="7_b1x3f"]
+[ext_resource type="Texture2D" uid="uid://c6fqtqakyqqdf" path="res://resources/textures/environment/sidewalk.tres" id="7_yyfjg"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_b1x3f"]
+normal = Vector2(1, 0)
+distance = -163.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_a8run"]
+normal = Vector2(-1, 0)
+distance = -163.0
 
 [node name="Main" type="Node" unique_id=1799291178]
 
+[node name="Floor" type="Node2D" parent="." unique_id=528566045]
+z_index = -1
+
+[node name="Road" type="Parallax2D" parent="Floor" unique_id=1259979545]
+z_index = -1
+repeat_size = Vector2(0, 64)
+autoscroll = Vector2(0, 400)
+repeat_times = 12
+follow_viewport = false
+ignore_camera_scroll = true
+
+[node name="Left" type="Sprite2D" parent="Floor/Road" unique_id=1906296107]
+position = Vector2(-128, -100)
+texture = ExtResource("2_l3cfh")
+
+[node name="MiddleLeft" type="Sprite2D" parent="Floor/Road" unique_id=1002614699]
+position = Vector2(-64, -100)
+texture = ExtResource("2_iuonh")
+
+[node name="Middle" type="Sprite2D" parent="Floor/Road" unique_id=569127860]
+position = Vector2(0, -100)
+texture = ExtResource("2_iuonh")
+
+[node name="MiddleRight" type="Sprite2D" parent="Floor/Road" unique_id=891256651]
+position = Vector2(64, -100)
+texture = ExtResource("2_iuonh")
+
+[node name="Right" type="Sprite2D" parent="Floor/Road" unique_id=7695158]
+position = Vector2(128, -100)
+texture = ExtResource("4_6q06x")
+
+[node name="Grass" type="Parallax2D" parent="Floor" unique_id=1695935173]
+z_index = -1
+repeat_size = Vector2(0, 80)
+autoscroll = Vector2(0, 400)
+repeat_times = 8
+follow_viewport = false
+ignore_camera_scroll = true
+
+[node name="Left" type="Sprite2D" parent="Floor/Grass" unique_id=2013809418]
+position = Vector2(-200, -100)
+texture = ExtResource("4_ow5a4")
+
+[node name="Left2" type="Sprite2D" parent="Floor/Grass" unique_id=1560677729]
+position = Vector2(-280, -100)
+texture = ExtResource("4_ow5a4")
+
+[node name="Left3" type="Sprite2D" parent="Floor/Grass" unique_id=1993824322]
+position = Vector2(-360, -100)
+texture = ExtResource("4_ow5a4")
+
+[node name="Right" type="Sprite2D" parent="Floor/Grass" unique_id=103445081]
+position = Vector2(360, -100)
+texture = ExtResource("4_ow5a4")
+
+[node name="Right2" type="Sprite2D" parent="Floor/Grass" unique_id=20277942]
+position = Vector2(280, -100)
+texture = ExtResource("4_ow5a4")
+
+[node name="Right3" type="Sprite2D" parent="Floor/Grass" unique_id=1468917085]
+position = Vector2(200, -100)
+texture = ExtResource("4_ow5a4")
+
+[node name="Fence" type="Parallax2D" parent="Floor" unique_id=2040405467]
+z_index = -1
+repeat_size = Vector2(0, 64)
+autoscroll = Vector2(0, 400)
+repeat_times = 12
+follow_viewport = false
+ignore_camera_scroll = true
+
+[node name="Right" type="Sprite2D" parent="Floor/Fence" unique_id=1338909231]
+position = Vector2(168, -100)
+texture = ExtResource("5_ow5a4")
+
+[node name="Left" type="Sprite2D" parent="Floor/Fence" unique_id=1916906174]
+position = Vector2(-168, -100)
+texture = ExtResource("6_hujxm")
+
+[node name="Trees" type="Parallax2D" parent="Floor" unique_id=444689447]
+z_index = -1
+repeat_size = Vector2(0, 256)
+autoscroll = Vector2(0, 400)
+repeat_times = 2
+follow_viewport = false
+ignore_camera_scroll = true
+
+[node name="Right" type="Sprite2D" parent="Floor/Trees" unique_id=1243959743]
+position = Vector2(220, -100)
+texture = ExtResource("7_b1x3f")
+
+[node name="Left" type="Sprite2D" parent="Floor/Trees" unique_id=784239956]
+position = Vector2(-220, -100)
+texture = ExtResource("7_b1x3f")
+
+[node name="Sidewalk" type="Parallax2D" parent="Floor" unique_id=574684512]
+z_index = -1
+repeat_size = Vector2(0, 38)
+autoscroll = Vector2(0, 400)
+repeat_times = 12
+follow_viewport = false
+ignore_camera_scroll = true
+
+[node name="Right" type="Sprite2D" parent="Floor/Sidewalk" unique_id=1145326409]
+position = Vector2(296, -100)
+texture = ExtResource("7_yyfjg")
+
+[node name="Right2" type="Sprite2D" parent="Floor/Sidewalk" unique_id=2146565840]
+position = Vector2(344, -100)
+texture = ExtResource("7_yyfjg")
+flip_h = true
+
+[node name="Left" type="Sprite2D" parent="Floor/Sidewalk" unique_id=259498743]
+position = Vector2(-296, -100)
+texture = ExtResource("7_yyfjg")
+flip_h = true
+
+[node name="Left2" type="Sprite2D" parent="Floor/Sidewalk" unique_id=844277769]
+position = Vector2(-344, -100)
+texture = ExtResource("7_yyfjg")
+
+[node name="Border" type="StaticBody2D" parent="Floor" unique_id=963006392]
+collision_mask = 0
+
+[node name="LeftCollision" type="CollisionShape2D" parent="Floor/Border" unique_id=256914371]
+shape = SubResource("WorldBoundaryShape2D_b1x3f")
+
+[node name="RightCollision" type="CollisionShape2D" parent="Floor/Border" unique_id=573546403]
+shape = SubResource("WorldBoundaryShape2D_a8run")
+
 [node name="PlayerVehicle" parent="." unique_id=377515778 instance=ExtResource("1_hyk8p")]
+position = Vector2(-1, 4)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=105440077]
 position = Vector2(0, -100)

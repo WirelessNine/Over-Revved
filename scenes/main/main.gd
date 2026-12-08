@@ -11,6 +11,8 @@ const VEHICLES: Array[PackedScene] = [
 var active_vehicles: Array[ObstacleVehicle]
 var spawn_points: Array[float] = [-128.0, -64.0, 0.0, 64.0, 128.0]
 
+var distance_traveled: float = 0.0
+
 @onready var road_parallax: Parallax2D = %Road
 @onready var grass_parallax: Parallax2D = %Grass
 @onready var fence_parallax: Parallax2D = %Fence
@@ -20,24 +22,19 @@ var spawn_points: Array[float] = [-128.0, -64.0, 0.0, 64.0, 128.0]
 @onready var player_vehicle: Player2D = %PlayerVehicle
 @onready var camera: Camera2D = %Camera
 
+@onready var ui_layer: CanvasLayer = %UILayer
+
 
 func _ready() -> void:
 	pass
 
 
 func _physics_process(delta: float) -> void:
-	set_parallax_speed(player_vehicle.speed)
-
-	for x: int in range(active_vehicles.size() - 1, -1, -1):
-		var vehicle: ObstacleVehicle = active_vehicles[x]
-
-		vehicle.position.y += (vehicle.speed + player_vehicle.speed) * delta
-
-		if vehicle.position.y > VEHICLE_DESPAWN_POINT:
-			active_vehicles.remove_at(x)
-			vehicle.queue_free()
+	_vehicle_process(delta)
+	_motion_process(delta)
 
 	update_camera(delta)
+	ui_layer.update(player_vehicle.speed, distance_traveled, 0)
 
 
 func set_parallax_speed(value: float) -> void:
@@ -83,3 +80,19 @@ func get_random_vehicle() -> PackedScene:
 		return VEHICLES[2]
 	else:
 		return VEHICLES[3]
+
+
+func _vehicle_process(delta: float) -> void:
+	for x: int in range(active_vehicles.size() - 1, -1, -1):
+		var vehicle: ObstacleVehicle = active_vehicles[x]
+
+		vehicle.position.y += (vehicle.speed + player_vehicle.speed) * delta
+
+		if vehicle.position.y > VEHICLE_DESPAWN_POINT:
+			active_vehicles.remove_at(x)
+			vehicle.queue_free()
+
+
+func _motion_process(delta: float) -> void:
+	set_parallax_speed(player_vehicle.speed)
+	distance_traveled += (player_vehicle.speed / 4.0) * delta

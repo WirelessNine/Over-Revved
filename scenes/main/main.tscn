@@ -10,6 +10,9 @@
 [ext_resource type="Texture2D" uid="uid://8b1hwhw3ryc7" path="res://resources/textures/environment/fence_left.tres" id="6_hujxm"]
 [ext_resource type="Texture2D" uid="uid://r00lt81grael" path="res://resources/textures/environment/tree.tres" id="7_b1x3f"]
 [ext_resource type="Texture2D" uid="uid://c6fqtqakyqqdf" path="res://resources/textures/environment/sidewalk.tres" id="7_yyfjg"]
+[ext_resource type="Theme" uid="uid://dks52fsv3f182" path="res://resources/theme/default.tres" id="11_ouso4"]
+[ext_resource type="Script" uid="uid://8bkh2ewq15o0" path="res://scenes/main/ui_layer.gd" id="11_th5th"]
+[ext_resource type="Texture2D" uid="uid://d1h1hw1xx0qq0" path="res://assets/spritesheets/default_theme.png" id="12_blune"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_b1x3f"]
 normal = Vector2(1, 0)
@@ -18,6 +21,22 @@ distance = -163.0
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_a8run"]
 normal = Vector2(-1, 0)
 distance = -163.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ouso4"]
+atlas = ExtResource("12_blune")
+region = Rect2(19, 81, 9, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_blune"]
+atlas = ExtResource("12_blune")
+region = Rect2(17, 65, 13, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_th5th"]
+atlas = ExtResource("12_blune")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7smn1"]
+atlas = ExtResource("12_blune")
+region = Rect2(16, 48, 16, 16)
 
 [node name="Main" type="Node" unique_id=1799291178]
 script = ExtResource("1_a8run")
@@ -189,3 +208,124 @@ position = Vector2(-1, 4)
 [node name="Camera" type="Camera2D" parent="." unique_id=105440077]
 unique_name_in_owner = true
 position = Vector2(0, -100)
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=1487102260]
+unique_name_in_owner = true
+script = ExtResource("11_th5th")
+
+[node name="HUDMargin" type="MarginContainer" parent="UILayer" unique_id=686767923]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("11_ouso4")
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UILayer/HUDMargin" unique_id=544721689]
+custom_minimum_size = Vector2(135, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_type_variation = &"v_box_inner"
+
+[node name="PanelContainer" type="PanelContainer" parent="UILayer/HUDMargin/VBoxContainer" unique_id=1533006424]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UILayer/HUDMargin/VBoxContainer/PanelContainer" unique_id=1942661181]
+layout_mode = 2
+alignment = 1
+
+[node name="Speed" type="Label" parent="UILayer/HUDMargin/VBoxContainer/PanelContainer/HBoxContainer" unique_id=1477436955]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "120"
+
+[node name="Label" type="Label" parent="UILayer/HUDMargin/VBoxContainer/PanelContainer/HBoxContainer" unique_id=912069514]
+self_modulate = Color(0.62, 0.62, 0.62, 1)
+layout_mode = 2
+size_flags_vertical = 8
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -2)
+text = "km/h"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UILayer/HUDMargin/VBoxContainer" unique_id=2121641714]
+layout_mode = 2
+theme_type_variation = &"h_box_inner"
+
+[node name="PanelContainer2" type="PanelContainer" parent="UILayer/HUDMargin/VBoxContainer/HBoxContainer" unique_id=1905624940]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UILayer/HUDMargin/VBoxContainer/HBoxContainer/PanelContainer2" unique_id=1611415228]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Icon" type="TextureRect" parent="UILayer/HUDMargin/VBoxContainer/HBoxContainer/PanelContainer2/HBoxContainer" unique_id=1048543198]
+self_modulate = Color(0.62, 0.62, 0.62, 1)
+layout_mode = 2
+size_flags_vertical = 4
+texture = SubResource("AtlasTexture_ouso4")
+
+[node name="DistanceTraveled" type="Label" parent="UILayer/HUDMargin/VBoxContainer/HBoxContainer/PanelContainer2/HBoxContainer" unique_id=156419543]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+offset_transform_position = Vector2(0, -2)
+text = "6.5K"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer3" type="PanelContainer" parent="UILayer/HUDMargin/VBoxContainer/HBoxContainer" unique_id=1180883061]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UILayer/HUDMargin/VBoxContainer/HBoxContainer/PanelContainer3" unique_id=376916431]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Icon" type="TextureRect" parent="UILayer/HUDMargin/VBoxContainer/HBoxContainer/PanelContainer3/HBoxContainer" unique_id=2051208899]
+self_modulate = Color(0.62, 0.62, 0.62, 1)
+layout_mode = 2
+size_flags_vertical = 4
+texture = SubResource("AtlasTexture_blune")
+
+[node name="Score" type="Label" parent="UILayer/HUDMargin/VBoxContainer/HBoxContainer/PanelContainer3/HBoxContainer" unique_id=1625019827]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(45, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+offset_transform_position = Vector2(0, -2)
+text = "40000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="UILayer/HUDMargin" unique_id=1760165926]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+
+[node name="Gate" type="Label" parent="UILayer/HUDMargin/VBoxContainer2" unique_id=46695865]
+layout_mode = 2
+text = "1"
+horizontal_alignment = 1
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="UILayer/HUDMargin/VBoxContainer2" unique_id=444382464]
+custom_minimum_size = Vector2(14, 180)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+value = 40.0
+fill_mode = 3
+nine_patch_stretch = true
+stretch_margin_left = 3
+stretch_margin_top = 3
+stretch_margin_right = 3
+stretch_margin_bottom = 3
+texture_under = SubResource("AtlasTexture_th5th")
+texture_progress = SubResource("AtlasTexture_7smn1")
+tint_progress = Color(0.50980395, 0.84705883, 0.9137255, 1)

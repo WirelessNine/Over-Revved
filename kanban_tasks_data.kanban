@@ -23,6 +23,7 @@
 			"uuid": "613b27a0-4d54-45a6-8ae2-1457b1e73ce1",
 			"title": "Done",
 			"tasks": [
+				"226f5bbd-44ae-44f4-a59a-424d4df6e30e",
 				"75f25796-6c0f-43d0-b0bb-bbbc92899a20",
 				"1c0a5968-a639-4d3a-9a88-e594e36e7a15",
 				"d51c1e58-f50c-4b81-b216-a24a6c456f3c",
@@ -86,6 +87,13 @@
 		{
 			"uuid": "75f25796-6c0f-43d0-b0bb-bbbc92899a20",
 			"title": "Add vehicles spawning",
+			"description": "",
+			"category": "e8e529e5-c25d-49d4-9b17-ec7629d5caac",
+			"steps": []
+		},
+		{
+			"uuid": "226f5bbd-44ae-44f4-a59a-424d4df6e30e",
+			"title": "Add the HUD",
 			"description": "",
 			"category": "e8e529e5-c25d-49d4-9b17-ec7629d5caac",
 			"steps": []

@@ -150,6 +150,11 @@ position = Vector2(320, -130)
 texture = ExtResource("7_yyfjg")
 centered = false
 
+[node name="Right3" type="Sprite2D" parent="Floor/Sidewalk" unique_id=1805215454]
+position = Vector2(368, -130)
+texture = ExtResource("7_yyfjg")
+centered = false
+
 [node name="Left" type="Sprite2D" parent="Floor/Sidewalk" unique_id=259498743]
 position = Vector2(-320, -130)
 texture = ExtResource("7_yyfjg")
@@ -158,6 +163,12 @@ flip_h = true
 
 [node name="Left2" type="Sprite2D" parent="Floor/Sidewalk" unique_id=844277769]
 position = Vector2(-368, -130)
+texture = ExtResource("7_yyfjg")
+centered = false
+flip_h = true
+
+[node name="Left3" type="Sprite2D" parent="Floor/Sidewalk" unique_id=1399714926]
+position = Vector2(-416, -130)
 texture = ExtResource("7_yyfjg")
 centered = false
 flip_h = true
@@ -175,5 +186,6 @@ shape = SubResource("WorldBoundaryShape2D_a8run")
 unique_name_in_owner = true
 position = Vector2(-1, 4)
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=105440077]
+[node name="Camera" type="Camera2D" parent="." unique_id=105440077]
+unique_name_in_owner = true
 position = Vector2(0, -100)

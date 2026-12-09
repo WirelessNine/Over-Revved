@@ -9,6 +9,7 @@ const ABV_STRING: String = "%.1f%s"
 @onready var checkpoint_label: Label = %Checkpoint
 @onready var checkpoint_progress: TextureProgressBar = %CheckpointProgress
 @onready var time_label: Label = %Time
+@onready var nitro_progress: TextureProgressBar = %NitroProgress
 
 
 func update(
@@ -18,6 +19,7 @@ func update(
 	checkpoint: int,
 	progress: float,
 	time_left: float,
+	nitro: float,
 ) -> void:
 	speed_label.text = "%d" % (speed / 4.0)
 	distance_traveled_label.text = number_abv(distance_traveled)
@@ -25,6 +27,7 @@ func update(
 	checkpoint_label.text = "%d" % checkpoint
 	checkpoint_progress.value = progress
 	time_label.text = "%.1f" % time_left
+	nitro_progress.value = nitro
 
 
 func number_abv(value: float) -> String:

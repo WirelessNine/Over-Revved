@@ -372,7 +372,23 @@ stretch_margin_right = 3
 stretch_margin_bottom = 3
 texture_under = SubResource("AtlasTexture_th5th")
 texture_progress = SubResource("AtlasTexture_7smn1")
-tint_progress = Color(0.57254905, 0.9098039, 0.7529412, 1)
+tint_progress = Color(1, 0.84599996, 0.56, 1)
+
+[node name="NitroProgress" type="TextureProgressBar" parent="UILayer/HUDMargin/HUDContainer" unique_id=1347739545]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+size_flags_vertical = 4
+step = 0.001
+value = 0.15
+nine_patch_stretch = true
+stretch_margin_left = 3
+stretch_margin_top = 3
+stretch_margin_right = 3
+stretch_margin_bottom = 3
+texture_under = SubResource("AtlasTexture_th5th")
+texture_progress = SubResource("AtlasTexture_7smn1")
+tint_progress = Color(0.3, 0.96500003, 1, 1)
 
 [node name="PanelContainer" type="PanelContainer" parent="UILayer/HUDMargin/HUDContainer" unique_id=1533006424]
 layout_mode = 2

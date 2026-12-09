@@ -10,7 +10,9 @@ const REDUCED_STEERING_RATE: float = 1.5
 
 const ACCEL_MAX_SPEED: float = 1200.0
 const ACCEL_SLOWED_MAX_SPEED: float = 450.0
+const ACCEL_NITRO_MAX_SPEED: float = 1800.0
 const ACCEL_RATE: float = 300.0
+const ACCEL_NITRO_RATE: float = 600.0
 const DEACCEL_RATE: float = 0.8
 
 const WHEEL_TURN_SPEED: float = 15.0
@@ -26,6 +28,7 @@ var speed: float
 var can_drive: bool = false
 var is_slowed_down: bool = false
 var is_immune: bool = false
+var is_nitro_active: bool = false
 
 @onready var body: Sprite2D = %Body
 @onready var left_wheel: Sprite2D = %LeftWheel
@@ -48,7 +51,7 @@ func reset() -> void:
 
 
 func damage() -> void:
-	if is_immune:
+	if is_immune or is_nitro_active:
 		return
 
 	is_slowed_down = true
@@ -84,14 +87,25 @@ func _handle_acceleration(delta: float) -> void:
 
 	if not can_drive:
 		is_accelerating = false
+	elif is_nitro_active:
+		is_accelerating = true
 
 	if is_accelerating:
-		speed += ACCEL_RATE * delta
-		speed = clampf(
-			speed,
-			0.0,
-			ACCEL_MAX_SPEED if not is_slowed_down else ACCEL_SLOWED_MAX_SPEED,
-		)
+		var accel_rate: float
+		var max_speed: float
+
+		if is_slowed_down:
+			accel_rate = ACCEL_RATE
+			max_speed = ACCEL_SLOWED_MAX_SPEED
+		elif is_nitro_active:
+			accel_rate = ACCEL_NITRO_RATE
+			max_speed = ACCEL_NITRO_MAX_SPEED
+		else:
+			accel_rate = ACCEL_RATE
+			max_speed = ACCEL_MAX_SPEED
+
+		speed += accel_rate * delta
+		speed = clampf(speed, 0.0, max_speed)
 	else:
 		speed *= exp(-DEACCEL_RATE * delta)
 		if speed < 35.0:

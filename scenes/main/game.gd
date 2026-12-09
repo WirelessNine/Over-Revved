@@ -8,6 +8,9 @@ const CHECKPOINT_EXPONENT: float = 1.2
 const SCORE_PER_CHECKPOINT: int = 100
 const TIME_PER_CHECKPOINT: float = 10.0
 
+const NITRO_LOAD: float = 5.0
+const NITRO_USAGE: float = 15.0
+
 const VEHICLE_SPAWN_DISTANCE: float = 300.0
 const VEHICLE_LOW_DESPAWN_POINT: float = 650.0
 const VEHICLE_TOP_DESPAWN_POINT: float = -2000.0
@@ -28,6 +31,7 @@ var highscore: int = 0
 var checkpoint: float = 1.0
 var distance_traveled: float = 0.0
 var vehicle_spawn_level: float = 1.0
+var nitro: float = 0.0
 
 var time_left: float = 20.0
 
@@ -54,12 +58,13 @@ func _physics_process(delta: float) -> void:
 
 	update_camera(delta)
 	ui_layer.update(
-		player_vehicle.speed,
+		player_vehicle.speed if not player_vehicle.is_nitro_active else (player_vehicle.speed * 2.0),
 		distance_traveled,
 		score,
 		checkpoint,
 		get_next_checkpoint_progress(),
 		time_left,
+		nitro,
 	)
 
 
@@ -68,6 +73,9 @@ func _input(event: InputEvent) -> void:
 		start_game()
 	elif event.is_action_pressed(&"restart"):
 		restart_game()
+
+	if event.is_action_pressed(&"nitro") and nitro >= 100.0:
+		player_vehicle.is_nitro_active = true
 
 
 func start_game() -> void:
@@ -223,6 +231,16 @@ func _vehicle_process(delta: float) -> void:
 
 func _motion_process(delta: float) -> void:
 	distance_traveled += (player_vehicle.speed / 4.0) * delta
+
+	if not player_vehicle.is_nitro_active:
+		nitro += NITRO_LOAD * delta
+	else:
+		nitro -= NITRO_USAGE * delta
+
+		if nitro <= 0.0:
+			player_vehicle.is_nitro_active = false
+
+	nitro = clampf(nitro, 0.0, 100.0)
 
 	set_parallax_speed(player_vehicle.speed)
 

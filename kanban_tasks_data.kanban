@@ -23,6 +23,7 @@
 			"uuid": "613b27a0-4d54-45a6-8ae2-1457b1e73ce1",
 			"title": "Done",
 			"tasks": [
+				"73a8556b-0470-498b-abba-ddca0a5b5386",
 				"58fe9af2-d633-405a-88d2-4cbe016fe2d5",
 				"b28874c9-5e3d-4962-83d4-b7cdf2bf85fd",
 				"f2a9d079-2e6b-4f0b-be21-c03e92598a3a",
@@ -134,6 +135,13 @@
 		{
 			"uuid": "58fe9af2-d633-405a-88d2-4cbe016fe2d5",
 			"title": "Add vehicle collision",
+			"description": "",
+			"category": "e8e529e5-c25d-49d4-9b17-ec7629d5caac",
+			"steps": []
+		},
+		{
+			"uuid": "73a8556b-0470-498b-abba-ddca0a5b5386",
+			"title": "Add nitro",
 			"description": "",
 			"category": "e8e529e5-c25d-49d4-9b17-ec7629d5caac",
 			"steps": []

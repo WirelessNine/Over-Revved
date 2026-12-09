@@ -1,18 +1,18 @@
 [gd_scene format=3 uid="uid://cagoyj0d2o28a"]
 
-[ext_resource type="Script" uid="uid://by71be87b142p" path="res://scenes/main/main.gd" id="1_a8run"]
-[ext_resource type="PackedScene" uid="uid://byavwjynldan" path="res://scenes/vehicles/player_vehicle.tscn" id="1_hyk8p"]
-[ext_resource type="Texture2D" uid="uid://ctp6nfbjel5dk" path="res://resources/textures/environment/road_middle.tres" id="2_iuonh"]
-[ext_resource type="Texture2D" uid="uid://cp3230llj423f" path="res://resources/textures/environment/road_left.tres" id="2_l3cfh"]
-[ext_resource type="Texture2D" uid="uid://cskf775xxv2bm" path="res://resources/textures/environment/road_right.tres" id="4_6q06x"]
-[ext_resource type="Texture2D" uid="uid://bjt7c6al3ntch" path="res://resources/textures/environment/grass.tres" id="4_ow5a4"]
-[ext_resource type="Texture2D" uid="uid://by3gw5mw82a1f" path="res://resources/textures/environment/fence_right.tres" id="5_ow5a4"]
-[ext_resource type="Texture2D" uid="uid://8b1hwhw3ryc7" path="res://resources/textures/environment/fence_left.tres" id="6_hujxm"]
-[ext_resource type="Texture2D" uid="uid://r00lt81grael" path="res://resources/textures/environment/tree.tres" id="7_b1x3f"]
-[ext_resource type="Texture2D" uid="uid://c6fqtqakyqqdf" path="res://resources/textures/environment/sidewalk.tres" id="7_yyfjg"]
-[ext_resource type="Theme" uid="uid://dks52fsv3f182" path="res://resources/theme/default.tres" id="11_ouso4"]
-[ext_resource type="Script" uid="uid://8bkh2ewq15o0" path="res://scenes/main/ui_layer.gd" id="11_th5th"]
-[ext_resource type="Texture2D" uid="uid://d1h1hw1xx0qq0" path="res://assets/spritesheets/default_theme.png" id="12_blune"]
+[ext_resource type="Script" uid="uid://by71be87b142p" path="res://scenes/main/game.gd" id="1_5j5yt"]
+[ext_resource type="Texture2D" uid="uid://cp3230llj423f" path="res://resources/textures/environment/road_left.tres" id="1_y58yt"]
+[ext_resource type="Texture2D" uid="uid://ctp6nfbjel5dk" path="res://resources/textures/environment/road_middle.tres" id="2_5j5yt"]
+[ext_resource type="Texture2D" uid="uid://cskf775xxv2bm" path="res://resources/textures/environment/road_right.tres" id="3_kb4no"]
+[ext_resource type="Texture2D" uid="uid://bjt7c6al3ntch" path="res://resources/textures/environment/grass.tres" id="4_cgagh"]
+[ext_resource type="Texture2D" uid="uid://by3gw5mw82a1f" path="res://resources/textures/environment/fence_right.tres" id="5_c8nfc"]
+[ext_resource type="Texture2D" uid="uid://8b1hwhw3ryc7" path="res://resources/textures/environment/fence_left.tres" id="6_oxcik"]
+[ext_resource type="Texture2D" uid="uid://r00lt81grael" path="res://resources/textures/environment/tree.tres" id="7_obhq2"]
+[ext_resource type="Texture2D" uid="uid://c6fqtqakyqqdf" path="res://resources/textures/environment/sidewalk.tres" id="8_oxav3"]
+[ext_resource type="PackedScene" uid="uid://byavwjynldan" path="res://scenes/objects/player_vehicle.tscn" id="9_6lv7u"]
+[ext_resource type="Script" uid="uid://8bkh2ewq15o0" path="res://scenes/main/ui_layer.gd" id="10_8k4wh"]
+[ext_resource type="Theme" uid="uid://dks52fsv3f182" path="res://resources/theme/default.tres" id="11_mg4hm"]
+[ext_resource type="Texture2D" uid="uid://d1h1hw1xx0qq0" path="res://assets/spritesheets/default_theme.png" id="12_4b4yl"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_b1x3f"]
 normal = Vector2(1, 0)
@@ -22,24 +22,24 @@ distance = -163.0
 normal = Vector2(-1, 0)
 distance = -163.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_th5th"]
+atlas = ExtResource("12_4b4yl")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7smn1"]
+atlas = ExtResource("12_4b4yl")
+region = Rect2(16, 48, 16, 16)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_ouso4"]
-atlas = ExtResource("12_blune")
+atlas = ExtResource("12_4b4yl")
 region = Rect2(19, 81, 9, 14)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_blune"]
-atlas = ExtResource("12_blune")
+atlas = ExtResource("12_4b4yl")
 region = Rect2(17, 65, 13, 13)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_th5th"]
-atlas = ExtResource("12_blune")
-region = Rect2(16, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7smn1"]
-atlas = ExtResource("12_blune")
-region = Rect2(16, 48, 16, 16)
-
-[node name="Main" type="Node" unique_id=1799291178]
-script = ExtResource("1_a8run")
+[node name="Game" type="Node" unique_id=1799291178]
+script = ExtResource("1_5j5yt")
 
 [node name="Floor" type="Node2D" parent="." unique_id=528566045]
 z_index = -1
@@ -54,27 +54,27 @@ ignore_camera_scroll = true
 
 [node name="Left" type="Sprite2D" parent="Floor/Road" unique_id=1906296107]
 position = Vector2(-160, -130)
-texture = ExtResource("2_l3cfh")
+texture = ExtResource("1_y58yt")
 centered = false
 
 [node name="MiddleLeft" type="Sprite2D" parent="Floor/Road" unique_id=1002614699]
 position = Vector2(-96, -130)
-texture = ExtResource("2_iuonh")
+texture = ExtResource("2_5j5yt")
 centered = false
 
 [node name="Middle" type="Sprite2D" parent="Floor/Road" unique_id=569127860]
 position = Vector2(-32, -130)
-texture = ExtResource("2_iuonh")
+texture = ExtResource("2_5j5yt")
 centered = false
 
 [node name="MiddleRight" type="Sprite2D" parent="Floor/Road" unique_id=891256651]
 position = Vector2(32, -130)
-texture = ExtResource("2_iuonh")
+texture = ExtResource("2_5j5yt")
 centered = false
 
 [node name="Right" type="Sprite2D" parent="Floor/Road" unique_id=7695158]
 position = Vector2(96, -130)
-texture = ExtResource("4_6q06x")
+texture = ExtResource("3_kb4no")
 centered = false
 
 [node name="Grass" type="Parallax2D" parent="Floor" unique_id=1695935173]
@@ -87,32 +87,32 @@ ignore_camera_scroll = true
 
 [node name="Left" type="Sprite2D" parent="Floor/Grass" unique_id=2013809418]
 position = Vector2(-240, -130)
-texture = ExtResource("4_ow5a4")
+texture = ExtResource("4_cgagh")
 centered = false
 
 [node name="Left2" type="Sprite2D" parent="Floor/Grass" unique_id=1560677729]
 position = Vector2(-320, -130)
-texture = ExtResource("4_ow5a4")
+texture = ExtResource("4_cgagh")
 centered = false
 
 [node name="Left3" type="Sprite2D" parent="Floor/Grass" unique_id=1993824322]
 position = Vector2(-400, -130)
-texture = ExtResource("4_ow5a4")
+texture = ExtResource("4_cgagh")
 centered = false
 
 [node name="Right" type="Sprite2D" parent="Floor/Grass" unique_id=103445081]
 position = Vector2(320, -130)
-texture = ExtResource("4_ow5a4")
+texture = ExtResource("4_cgagh")
 centered = false
 
 [node name="Right2" type="Sprite2D" parent="Floor/Grass" unique_id=20277942]
 position = Vector2(240, -130)
-texture = ExtResource("4_ow5a4")
+texture = ExtResource("4_cgagh")
 centered = false
 
 [node name="Right3" type="Sprite2D" parent="Floor/Grass" unique_id=1468917085]
 position = Vector2(160, -130)
-texture = ExtResource("4_ow5a4")
+texture = ExtResource("4_cgagh")
 centered = false
 
 [node name="Fence" type="Parallax2D" parent="Floor" unique_id=2040405467]
@@ -125,12 +125,12 @@ ignore_camera_scroll = true
 
 [node name="Right" type="Sprite2D" parent="Floor/Fence" unique_id=1338909231]
 position = Vector2(160, -130)
-texture = ExtResource("5_ow5a4")
+texture = ExtResource("5_c8nfc")
 centered = false
 
 [node name="Left" type="Sprite2D" parent="Floor/Fence" unique_id=1916906174]
 position = Vector2(-176, -130)
-texture = ExtResource("6_hujxm")
+texture = ExtResource("6_oxcik")
 centered = false
 
 [node name="Trees" type="Parallax2D" parent="Floor" unique_id=444689447]
@@ -143,12 +143,12 @@ ignore_camera_scroll = true
 
 [node name="Right" type="Sprite2D" parent="Floor/Trees" unique_id=1243959743]
 position = Vector2(178, -130)
-texture = ExtResource("7_b1x3f")
+texture = ExtResource("7_obhq2")
 centered = false
 
 [node name="Left" type="Sprite2D" parent="Floor/Trees" unique_id=784239956]
 position = Vector2(-262, -130)
-texture = ExtResource("7_b1x3f")
+texture = ExtResource("7_obhq2")
 centered = false
 
 [node name="Sidewalk" type="Parallax2D" parent="Floor" unique_id=574684512]
@@ -161,34 +161,34 @@ ignore_camera_scroll = true
 
 [node name="Right" type="Sprite2D" parent="Floor/Sidewalk" unique_id=1145326409]
 position = Vector2(272, -130)
-texture = ExtResource("7_yyfjg")
+texture = ExtResource("8_oxav3")
 centered = false
 
 [node name="Right2" type="Sprite2D" parent="Floor/Sidewalk" unique_id=2146565840]
 position = Vector2(320, -130)
-texture = ExtResource("7_yyfjg")
+texture = ExtResource("8_oxav3")
 centered = false
 
 [node name="Right3" type="Sprite2D" parent="Floor/Sidewalk" unique_id=1805215454]
 position = Vector2(368, -130)
-texture = ExtResource("7_yyfjg")
+texture = ExtResource("8_oxav3")
 centered = false
 
 [node name="Left" type="Sprite2D" parent="Floor/Sidewalk" unique_id=259498743]
 position = Vector2(-320, -130)
-texture = ExtResource("7_yyfjg")
+texture = ExtResource("8_oxav3")
 centered = false
 flip_h = true
 
 [node name="Left2" type="Sprite2D" parent="Floor/Sidewalk" unique_id=844277769]
 position = Vector2(-368, -130)
-texture = ExtResource("7_yyfjg")
+texture = ExtResource("8_oxav3")
 centered = false
 flip_h = true
 
 [node name="Left3" type="Sprite2D" parent="Floor/Sidewalk" unique_id=1399714926]
 position = Vector2(-416, -130)
-texture = ExtResource("7_yyfjg")
+texture = ExtResource("8_oxav3")
 centered = false
 flip_h = true
 
@@ -201,17 +201,18 @@ shape = SubResource("WorldBoundaryShape2D_b1x3f")
 [node name="RightCollision" type="CollisionShape2D" parent="Floor/Border" unique_id=573546403]
 shape = SubResource("WorldBoundaryShape2D_a8run")
 
-[node name="PlayerVehicle" parent="." unique_id=377515778 instance=ExtResource("1_hyk8p")]
+[node name="PlayerVehicle" parent="." unique_id=377515778 instance=ExtResource("9_6lv7u")]
 unique_name_in_owner = true
 position = Vector2(-1, 4)
 
 [node name="Camera" type="Camera2D" parent="." unique_id=105440077]
 unique_name_in_owner = true
 position = Vector2(0, -100)
+process_callback = 0
 
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=1487102260]
 unique_name_in_owner = true
-script = ExtResource("11_th5th")
+script = ExtResource("10_8k4wh")
 
 [node name="HUDMargin" type="MarginContainer" parent="UILayer" unique_id=686767923]
 anchors_preset = 15
@@ -219,7 +220,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("11_ouso4")
+theme = ExtResource("11_mg4hm")
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
@@ -231,6 +232,46 @@ layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
 theme_type_variation = &"v_box_inner"
+
+[node name="PanelContainer2" type="PanelContainer" parent="UILayer/HUDMargin/VBoxContainer" unique_id=875691377]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UILayer/HUDMargin/VBoxContainer/PanelContainer2" unique_id=1793927613]
+layout_mode = 2
+
+[node name="Time" type="Label" parent="UILayer/HUDMargin/VBoxContainer/PanelContainer2/HBoxContainer" unique_id=1052113676]
+unique_name_in_owner = true
+layout_mode = 2
+text = "8.88"
+
+[node name="Label" type="Label" parent="UILayer/HUDMargin/VBoxContainer/PanelContainer2/HBoxContainer" unique_id=1411728436]
+self_modulate = Color(0.6392157, 0.654902, 0.7607843, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "s"
+
+[node name="Checkpoint" type="Label" parent="UILayer/HUDMargin/VBoxContainer/PanelContainer2/HBoxContainer" unique_id=46695865]
+unique_name_in_owner = true
+layout_mode = 2
+text = "1"
+horizontal_alignment = 1
+
+[node name="CheckpointProgress" type="TextureProgressBar" parent="UILayer/HUDMargin/VBoxContainer" unique_id=444382464]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.001
+value = 0.15
+nine_patch_stretch = true
+stretch_margin_left = 3
+stretch_margin_top = 3
+stretch_margin_right = 3
+stretch_margin_bottom = 3
+texture_under = SubResource("AtlasTexture_th5th")
+texture_progress = SubResource("AtlasTexture_7smn1")
+tint_progress = Color(0.57254905, 0.9098039, 0.7529412, 1)
 
 [node name="PanelContainer" type="PanelContainer" parent="UILayer/HUDMargin/VBoxContainer" unique_id=1533006424]
 layout_mode = 2
@@ -246,7 +287,7 @@ theme_override_font_sizes/font_size = 32
 text = "120"
 
 [node name="Label" type="Label" parent="UILayer/HUDMargin/VBoxContainer/PanelContainer/HBoxContainer" unique_id=912069514]
-self_modulate = Color(0.62, 0.62, 0.62, 1)
+self_modulate = Color(0.6392157, 0.654902, 0.7607843, 1)
 layout_mode = 2
 size_flags_vertical = 8
 offset_transform_enabled = true
@@ -266,7 +307,7 @@ layout_mode = 2
 theme_override_constants/separation = 3
 
 [node name="Icon" type="TextureRect" parent="UILayer/HUDMargin/VBoxContainer/HBoxContainer/PanelContainer2/HBoxContainer" unique_id=1048543198]
-self_modulate = Color(0.62, 0.62, 0.62, 1)
+self_modulate = Color(0.6392157, 0.654902, 0.7607843, 1)
 layout_mode = 2
 size_flags_vertical = 4
 texture = SubResource("AtlasTexture_ouso4")
@@ -289,7 +330,7 @@ layout_mode = 2
 theme_override_constants/separation = 3
 
 [node name="Icon" type="TextureRect" parent="UILayer/HUDMargin/VBoxContainer/HBoxContainer/PanelContainer3/HBoxContainer" unique_id=2051208899]
-self_modulate = Color(0.62, 0.62, 0.62, 1)
+self_modulate = Color(0.6392157, 0.654902, 0.7607843, 1)
 layout_mode = 2
 size_flags_vertical = 4
 texture = SubResource("AtlasTexture_blune")
@@ -308,24 +349,3 @@ vertical_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
-
-[node name="Gate" type="Label" parent="UILayer/HUDMargin/VBoxContainer2" unique_id=46695865]
-layout_mode = 2
-text = "1"
-horizontal_alignment = 1
-
-[node name="TextureProgressBar" type="TextureProgressBar" parent="UILayer/HUDMargin/VBoxContainer2" unique_id=444382464]
-custom_minimum_size = Vector2(14, 180)
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 4
-value = 40.0
-fill_mode = 3
-nine_patch_stretch = true
-stretch_margin_left = 3
-stretch_margin_top = 3
-stretch_margin_right = 3
-stretch_margin_bottom = 3
-texture_under = SubResource("AtlasTexture_th5th")
-texture_progress = SubResource("AtlasTexture_7smn1")
-tint_progress = Color(0.50980395, 0.84705883, 0.9137255, 1)

@@ -1,5 +1,12 @@
 extends Node
 
+const CHECKPOINT_SPRITE: PackedScene = preload("uid://hrux0g334udu")
+
+const CHECKPOINT_DISTANCE: float = 1500.0
+const CHECKPOINT_EXPONENT: float = 1.1
+
+const SCORE_PER_CHECKPOINT: int = 100
+
 const VEHICLE_DESPAWN_POINT: float = 650.0
 const VEHICLES: Array[PackedScene] = [
 	preload("uid://b0atxbyl1uy8g"),
@@ -9,8 +16,11 @@ const VEHICLES: Array[PackedScene] = [
 ]
 
 var active_vehicles: Array[ObstacleVehicle]
+var active_checkpoints: Array[Sprite2D]
 var spawn_points: Array[float] = [-128.0, -64.0, 0.0, 64.0, 128.0]
 
+var score: int = 0
+var checkpoint: float = 1.0
 var distance_traveled: float = 0.0
 
 @onready var road_parallax: Parallax2D = %Road
@@ -26,7 +36,7 @@ var distance_traveled: float = 0.0
 
 
 func _ready() -> void:
-	pass
+	spawn_checkpoint_sprite()
 
 
 func _physics_process(delta: float) -> void:
@@ -34,7 +44,13 @@ func _physics_process(delta: float) -> void:
 	_motion_process(delta)
 
 	update_camera(delta)
-	ui_layer.update(player_vehicle.speed, distance_traveled, 0)
+	ui_layer.update(
+		player_vehicle.speed,
+		distance_traveled,
+		score,
+		checkpoint,
+		get_next_checkpoint_progress(),
+	)
 
 
 func set_parallax_speed(value: float) -> void:
@@ -45,6 +61,25 @@ func set_parallax_speed(value: float) -> void:
 	fence_parallax.autoscroll.y = abs(increased_value)
 	trees_parallax.autoscroll.y = abs(increased_value)
 	sidewalk_parallax.autoscroll.y = abs(increased_value)
+
+
+func get_next_checkpoint_distance() -> float:
+	return CHECKPOINT_DISTANCE * pow(checkpoint, CHECKPOINT_EXPONENT)
+
+
+func get_next_checkpoint_progress() -> float:
+	var previous_distance: float = 0.0
+
+	if checkpoint > 1.0:
+		previous_distance = CHECKPOINT_DISTANCE * pow(checkpoint - 1, CHECKPOINT_EXPONENT)
+
+	var next_distance: float = get_next_checkpoint_distance()
+	var distance: float = next_distance - previous_distance
+
+	if distance <= 0.0:
+		distance = 0.1
+
+	return clampf((distance_traveled - previous_distance) / distance, 0.0, 1.0)
 
 
 func update_camera(delta: float) -> void:
@@ -67,6 +102,16 @@ func spawn_vehicle() -> void:
 
 	active_vehicles.append(vehicle)
 	add_child(vehicle)
+
+
+func spawn_checkpoint_sprite() -> void:
+	var sprite: Sprite2D = CHECKPOINT_SPRITE.instantiate()
+
+	sprite.position.x = 0.0
+	sprite.position.y = -(get_next_checkpoint_distance() - distance_traveled) * 4.0
+
+	add_child(sprite)
+	active_checkpoints.append(sprite)
 
 
 func get_random_vehicle() -> PackedScene:
@@ -92,7 +137,21 @@ func _vehicle_process(delta: float) -> void:
 			active_vehicles.remove_at(x)
 			vehicle.queue_free()
 
+	for x: int in range(active_checkpoints.size() - 1, -1, -1):
+		var sprite: Sprite2D = active_checkpoints[x]
+
+		sprite.position.y += player_vehicle.speed * delta
+
+		if sprite.position.y > VEHICLE_DESPAWN_POINT:
+			active_checkpoints.remove_at(x)
+			sprite.queue_free()
+
 
 func _motion_process(delta: float) -> void:
 	set_parallax_speed(player_vehicle.speed)
 	distance_traveled += (player_vehicle.speed / 4.0) * delta
+
+	if distance_traveled >= get_next_checkpoint_distance():
+		checkpoint += 1
+		score += SCORE_PER_CHECKPOINT
+		spawn_checkpoint_sprite()

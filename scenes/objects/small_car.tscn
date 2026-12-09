@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b0atxbyl1uy8g"]
 
-[ext_resource type="Script" uid="uid://bwmfgakmjoxqo" path="res://scenes/vehicles/obstacle_vehicle.gd" id="1_xjtnh"]
+[ext_resource type="Script" uid="uid://bwmfgakmjoxqo" path="res://scenes/objects/obstacle_vehicle.gd" id="1_xjtnh"]
 [ext_resource type="Texture2D" uid="uid://v27t8xe8j6pw" path="res://resources/textures/vehicles/green_car_01.tres" id="2_1e4pk"]
 [ext_resource type="Texture2D" uid="uid://c34qrcu3wir25" path="res://resources/textures/vehicles/pink_car_01.tres" id="2_5w4ea"]
 [ext_resource type="Texture2D" uid="uid://d3m3rgx77ls6o" path="res://resources/textures/vehicles/orange_car_01.tres" id="4_wh3x6"]

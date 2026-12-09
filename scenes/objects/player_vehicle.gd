@@ -9,6 +9,7 @@ const MIN_STEER_SPEED: float = 400.0
 const REDUCED_STEERING_RATE: float = 1.5
 
 const ACCEL_MAX_SPEED: float = 1200.0
+const ACCEL_SLOWED_MAX_SPEED: float = 450.0
 const ACCEL_RATE: float = 300.0
 const DEACCEL_RATE: float = 0.8
 
@@ -23,10 +24,13 @@ var steer_force: float = 0.0
 var speed: float
 
 var can_drive: bool = false
+var is_slowed_down: bool = false
+var is_immune: bool = false
 
 @onready var body: Sprite2D = %Body
 @onready var left_wheel: Sprite2D = %LeftWheel
 @onready var right_wheel: Sprite2D = %RightWheel
+@onready var animation: AnimationPlayer = %Animation
 
 
 func _physics_process(delta: float) -> void:
@@ -41,6 +45,20 @@ func reset() -> void:
 	speed = 0.0
 	steer_direction = 0.0
 	steer_force = 0.0
+
+
+func damage() -> void:
+	if is_immune:
+		return
+
+	is_slowed_down = true
+	is_immune = true
+
+	animation.play(&"immunity")
+
+	await get_tree().create_timer(1.0).timeout
+
+	is_slowed_down = false
 
 
 func _handle_steering(delta: float) -> void:
@@ -69,7 +87,11 @@ func _handle_acceleration(delta: float) -> void:
 
 	if is_accelerating:
 		speed += ACCEL_RATE * delta
-		speed = clampf(speed, 0.0, ACCEL_MAX_SPEED)
+		speed = clampf(
+			speed,
+			0.0,
+			ACCEL_MAX_SPEED if not is_slowed_down else ACCEL_SLOWED_MAX_SPEED,
+		)
 	else:
 		speed *= exp(-DEACCEL_RATE * delta)
 		if speed < 35.0:
@@ -86,3 +108,11 @@ func _handle_visuals(delta: float) -> void:
 	left_wheel.rotation = lerp_angle(left_wheel.rotation, target_wheel_rotation, wheel_weight)
 	right_wheel.rotation = lerp_angle(right_wheel.rotation, target_wheel_rotation, wheel_weight)
 	body.rotation = lerp_angle(body.rotation, target_body_rotation, body_weight)
+
+
+func _on_animation_animation_finished() -> void:
+	is_immune = false
+
+
+func _on_hit_box_area_entered() -> void:
+	damage()

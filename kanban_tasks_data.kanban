@@ -23,6 +23,7 @@
 			"uuid": "613b27a0-4d54-45a6-8ae2-1457b1e73ce1",
 			"title": "Done",
 			"tasks": [
+				"58fe9af2-d633-405a-88d2-4cbe016fe2d5",
 				"b28874c9-5e3d-4962-83d4-b7cdf2bf85fd",
 				"f2a9d079-2e6b-4f0b-be21-c03e92598a3a",
 				"22e91b49-d612-4bb9-a82c-398ee0316453",
@@ -126,6 +127,13 @@
 		{
 			"uuid": "b28874c9-5e3d-4962-83d4-b7cdf2bf85fd",
 			"title": "Add timer",
+			"description": "",
+			"category": "e8e529e5-c25d-49d4-9b17-ec7629d5caac",
+			"steps": []
+		},
+		{
+			"uuid": "58fe9af2-d633-405a-88d2-4cbe016fe2d5",
+			"title": "Add vehicle collision",
 			"description": "",
 			"category": "e8e529e5-c25d-49d4-9b17-ec7629d5caac",
 			"steps": []

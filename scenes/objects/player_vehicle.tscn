@@ -1,33 +1,73 @@
 [gd_scene format=3 uid="uid://byavwjynldan"]
 
-[ext_resource type="Script" uid="uid://cligj8bo5vrom" path="res://scenes/objects/player_vehicle.gd" id="1_fwyn6"]
-[ext_resource type="Texture2D" uid="uid://5w25ljfeitsj" path="res://resources/textures/vehicles/player_vehicle.tres" id="1_nlw5g"]
-[ext_resource type="Texture2D" uid="uid://dehi2he4qyn5c" path="res://resources/textures/vehicles/wheel.tres" id="2_i0xrt"]
+[ext_resource type="Script" uid="uid://cligj8bo5vrom" path="res://scenes/objects/player_vehicle.gd" id="1_cexsg"]
+[ext_resource type="Texture2D" uid="uid://5w25ljfeitsj" path="res://resources/textures/vehicles/player_vehicle.tres" id="2_d3e07"]
+[ext_resource type="Texture2D" uid="uid://dehi2he4qyn5c" path="res://resources/textures/vehicles/wheel.tres" id="3_najyn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nlw5g"]
 size = Vector2(31, 71)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cexsg"]
+size = Vector2(26, 60)
+
+[sub_resource type="Animation" id="Animation_cexsg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_pktc1"]
+resource_name = "immunity"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1, 1.25, 1.5000001, 1.7500001, 2, 2.2499998, 2.5, 2.75, 2.9999998),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false, true, false, true, false, true, false, true, false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qp75h"]
+_data = {
+&"RESET": SubResource("Animation_cexsg"),
+&"immunity": SubResource("Animation_pktc1")
+}
+
 [node name="PlayerVehicle" type="CharacterBody2D" unique_id=1237179473]
 collision_layer = 2
 motion_mode = 1
-script = ExtResource("1_fwyn6")
+script = ExtResource("1_cexsg")
 
 [node name="Body" type="Sprite2D" parent="." unique_id=1381923067]
 unique_name_in_owner = true
-texture = ExtResource("1_nlw5g")
+texture = ExtResource("2_d3e07")
 
 [node name="LeftWheel" type="Sprite2D" parent="Body" unique_id=803259696]
 unique_name_in_owner = true
 show_behind_parent = true
 position = Vector2(-15, -22)
-texture = ExtResource("2_i0xrt")
+texture = ExtResource("3_najyn")
 offset = Vector2(3, 0)
 
 [node name="RightWheel" type="Sprite2D" parent="Body" unique_id=1481234698]
 unique_name_in_owner = true
 show_behind_parent = true
 position = Vector2(16, -22)
-texture = ExtResource("2_i0xrt")
+texture = ExtResource("3_najyn")
 offset = Vector2(-3, 0)
 
 [node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=1870529958]
@@ -35,3 +75,18 @@ position = Vector2(0.5, -4.5)
 shape = SubResource("RectangleShape2D_nlw5g")
 debug_color = Color(0.25666666, 0.7, 0, 0)
 metadata/_edit_lock_ = true
+
+[node name="HitBox" type="Area2D" parent="." unique_id=2087777883]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1882720093]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_cexsg")
+
+[node name="Animation" type="AnimationPlayer" parent="." unique_id=1953948206]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_qp75h")
+
+[connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered" unbinds=1]
+[connection signal="animation_finished" from="Animation" to="." method="_on_animation_animation_finished" unbinds=1]

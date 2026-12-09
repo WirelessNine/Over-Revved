@@ -6,10 +6,11 @@ const CHECKPOINT_DISTANCE: float = 2000.0
 const CHECKPOINT_EXPONENT: float = 1.2
 
 const SCORE_PER_CHECKPOINT: int = 100
-const TIME_PER_CHECKPOINT: float = 15.0
+const TIME_PER_CHECKPOINT: float = 10.0
 
 const VEHICLE_SPAWN_DISTANCE: float = 300.0
-const VEHICLE_DESPAWN_POINT: float = 650.0
+const VEHICLE_LOW_DESPAWN_POINT: float = 650.0
+const VEHICLE_TOP_DESPAWN_POINT: float = -2000.0
 
 const VEHICLES: Array[PackedScene] = [
 	preload("uid://b0atxbyl1uy8g"),
@@ -28,7 +29,7 @@ var checkpoint: float = 1.0
 var distance_traveled: float = 0.0
 var vehicle_spawn_level: float = 1.0
 
-var time_left: float = 15.0
+var time_left: float = 20.0
 
 var game_started: bool = false
 
@@ -45,10 +46,6 @@ var game_started: bool = false
 @onready var ui_animation: AnimationPlayer = %UIAnimation
 
 @onready var highscore_label: Label = %Highscore
-
-
-func _ready() -> void:
-	spawn_checkpoint_sprite()
 
 
 func _physics_process(delta: float) -> void:
@@ -82,6 +79,8 @@ func start_game() -> void:
 
 	player_vehicle.can_drive = true
 
+	spawn_checkpoint_sprite()
+
 
 func restart_game() -> void:
 	if not game_started:
@@ -98,7 +97,7 @@ func restart_game() -> void:
 	player_vehicle.reset()
 	player_vehicle.position.x = 0.0
 	highscore_label.text = "HIGHSCORE: %d" % highscore
-	time_left = 15.0
+	time_left = 20.0
 
 	score = 0
 	distance_traveled = 0
@@ -205,7 +204,10 @@ func _vehicle_process(delta: float) -> void:
 
 		vehicle.position.y += (vehicle.SPEED + player_vehicle.speed) * delta
 
-		if vehicle.position.y > VEHICLE_DESPAWN_POINT:
+		if (
+			vehicle.position.y > VEHICLE_LOW_DESPAWN_POINT
+			or vehicle.position.y < VEHICLE_TOP_DESPAWN_POINT
+		):
 			active_vehicles.remove_at(x)
 			vehicle.queue_free()
 
@@ -214,7 +216,7 @@ func _vehicle_process(delta: float) -> void:
 
 		sprite.position.y += player_vehicle.speed * delta
 
-		if sprite.position.y > VEHICLE_DESPAWN_POINT:
+		if sprite.position.y > VEHICLE_LOW_DESPAWN_POINT:
 			active_checkpoints.remove_at(x)
 			sprite.queue_free()
 
@@ -243,5 +245,5 @@ func _motion_process(delta: float) -> void:
 
 		spawn_points.shuffle()
 
-		for x: float in spawn_points.slice(0, 4):
+		for x: float in spawn_points.slice(0, randi_range(2, 3)):
 			spawn_vehicle(x)

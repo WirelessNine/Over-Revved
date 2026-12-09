@@ -23,6 +23,7 @@
 			"uuid": "613b27a0-4d54-45a6-8ae2-1457b1e73ce1",
 			"title": "Done",
 			"tasks": [
+				"22e91b49-d612-4bb9-a82c-398ee0316453",
 				"f783b5cd-06a1-4f4c-969e-df627da47a5d",
 				"226f5bbd-44ae-44f4-a59a-424d4df6e30e",
 				"75f25796-6c0f-43d0-b0bb-bbbc92899a20",
@@ -102,6 +103,13 @@
 		{
 			"uuid": "f783b5cd-06a1-4f4c-969e-df627da47a5d",
 			"title": "Add checkpoints and score",
+			"description": "",
+			"category": "e8e529e5-c25d-49d4-9b17-ec7629d5caac",
+			"steps": []
+		},
+		{
+			"uuid": "22e91b49-d612-4bb9-a82c-398ee0316453",
+			"title": "Add car spawning",
 			"description": "",
 			"category": "e8e529e5-c25d-49d4-9b17-ec7629d5caac",
 			"steps": []

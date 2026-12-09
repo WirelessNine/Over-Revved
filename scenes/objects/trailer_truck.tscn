@@ -15,8 +15,6 @@ collision_mask = 0
 script = ExtResource("1_2cpja")
 variants = Array[AtlasTexture]([ExtResource("2_6g38e"), ExtResource("3_dfx0p"), ExtResource("4_7tb2e")])
 sprite = NodePath("Sprite")
-min_speed = 150.0
-max_speed = 300.0
 metadata/_custom_type_script = "uid://bwmfgakmjoxqo"
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=281917214]

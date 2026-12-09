@@ -2,12 +2,14 @@ extends Node
 
 const CHECKPOINT_SPRITE: PackedScene = preload("uid://hrux0g334udu")
 
-const CHECKPOINT_DISTANCE: float = 1500.0
-const CHECKPOINT_EXPONENT: float = 1.1
+const CHECKPOINT_DISTANCE: float = 2000.0
+const CHECKPOINT_EXPONENT: float = 1.2
 
 const SCORE_PER_CHECKPOINT: int = 100
 
+const VEHICLE_SPAWN_DISTANCE: float = 300.0
 const VEHICLE_DESPAWN_POINT: float = 650.0
+
 const VEHICLES: Array[PackedScene] = [
 	preload("uid://b0atxbyl1uy8g"),
 	preload("uid://cysunmemdc62f"),
@@ -22,6 +24,7 @@ var spawn_points: Array[float] = [-128.0, -64.0, 0.0, 64.0, 128.0]
 var score: int = 0
 var checkpoint: float = 1.0
 var distance_traveled: float = 0.0
+var vehicle_spawn_level: float = 1.0
 
 @onready var road_parallax: Parallax2D = %Road
 @onready var grass_parallax: Parallax2D = %Grass
@@ -63,6 +66,10 @@ func set_parallax_speed(value: float) -> void:
 	sidewalk_parallax.autoscroll.y = abs(increased_value)
 
 
+func get_next_vehicle_spawn_distance() -> float:
+	return VEHICLE_SPAWN_DISTANCE * vehicle_spawn_level
+
+
 func get_next_checkpoint_distance() -> float:
 	return CHECKPOINT_DISTANCE * pow(checkpoint, CHECKPOINT_EXPONENT)
 
@@ -92,13 +99,13 @@ func update_camera(delta: float) -> void:
 	camera.offset.y = lerpf(camera.offset.y, target_offset, weight)
 
 
-func spawn_vehicle() -> void:
+func spawn_vehicle(pos: float) -> void:
 	var vehicle_scene: PackedScene = get_random_vehicle()
 	var vehicle: ObstacleVehicle = vehicle_scene.instantiate()
 
 	vehicle.randomize_stats()
-	vehicle.global_position.x = spawn_points.pick_random()
-	vehicle.global_position.y = -500.0
+	vehicle.global_position.x = pos
+	vehicle.global_position.y = -800.0 - randf_range(0.0, 500.0)
 
 	active_vehicles.append(vehicle)
 	add_child(vehicle)
@@ -131,7 +138,7 @@ func _vehicle_process(delta: float) -> void:
 	for x: int in range(active_vehicles.size() - 1, -1, -1):
 		var vehicle: ObstacleVehicle = active_vehicles[x]
 
-		vehicle.position.y += (vehicle.speed + player_vehicle.speed) * delta
+		vehicle.position.y += (vehicle.SPEED + player_vehicle.speed) * delta
 
 		if vehicle.position.y > VEHICLE_DESPAWN_POINT:
 			active_vehicles.remove_at(x)
@@ -155,3 +162,11 @@ func _motion_process(delta: float) -> void:
 		checkpoint += 1
 		score += SCORE_PER_CHECKPOINT
 		spawn_checkpoint_sprite()
+
+	if distance_traveled >= get_next_vehicle_spawn_distance():
+		vehicle_spawn_level += 1
+
+		spawn_points.shuffle()
+
+		for x: float in spawn_points.slice(0, 4):
+			spawn_vehicle(x)

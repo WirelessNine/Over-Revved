@@ -6,6 +6,7 @@ const CHECKPOINT_DISTANCE: float = 2000.0
 const CHECKPOINT_EXPONENT: float = 1.2
 
 const SCORE_PER_CHECKPOINT: int = 100
+const TIME_PER_CHECKPOINT: float = 15.0
 
 const VEHICLE_SPAWN_DISTANCE: float = 300.0
 const VEHICLE_DESPAWN_POINT: float = 650.0
@@ -26,6 +27,8 @@ var highscore: int = 0
 var checkpoint: float = 1.0
 var distance_traveled: float = 0.0
 var vehicle_spawn_level: float = 1.0
+
+var time_left: float = 15.0
 
 var game_started: bool = false
 
@@ -59,6 +62,7 @@ func _physics_process(delta: float) -> void:
 		score,
 		checkpoint,
 		get_next_checkpoint_progress(),
+		time_left,
 	)
 
 
@@ -94,6 +98,7 @@ func restart_game() -> void:
 	player_vehicle.reset()
 	player_vehicle.position.x = 0.0
 	highscore_label.text = "HIGHSCORE: %d" % highscore
+	time_left = 15.0
 
 	score = 0
 	distance_traveled = 0
@@ -103,7 +108,11 @@ func restart_game() -> void:
 	for x: ObstacleVehicle in active_vehicles:
 		x.queue_free()
 
+	for x: Sprite2D in active_checkpoints:
+		x.queue_free()
+
 	active_vehicles.clear()
+	active_checkpoints.clear()
 
 	Transition.fade_out()
 
@@ -211,12 +220,21 @@ func _vehicle_process(delta: float) -> void:
 
 
 func _motion_process(delta: float) -> void:
-	set_parallax_speed(player_vehicle.speed)
 	distance_traveled += (player_vehicle.speed / 4.0) * delta
+
+	set_parallax_speed(player_vehicle.speed)
+
+	if game_started:
+		time_left -= delta
+		time_left = clampf(time_left, 0.0, 999.9)
+
+		if time_left <= 0.0:
+			restart_game()
 
 	if distance_traveled >= get_next_checkpoint_distance():
 		checkpoint += 1
 		score += SCORE_PER_CHECKPOINT
+		time_left += TIME_PER_CHECKPOINT
 		spawn_checkpoint_sprite()
 		set_highscore(score)
 

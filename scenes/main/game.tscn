@@ -22,6 +22,10 @@ distance = -163.0
 normal = Vector2(-1, 0)
 distance = -163.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_5j5yt"]
+atlas = ExtResource("12_4b4yl")
+region = Rect2(21, 34, 9, 12)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_th5th"]
 atlas = ExtResource("12_4b4yl")
 region = Rect2(16, 16, 16, 16)
@@ -340,6 +344,12 @@ self_modulate = Color(0.6392157, 0.654902, 0.7607843, 1)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "s"
+
+[node name="Icon" type="TextureRect" parent="UILayer/HUDMargin/HUDContainer/PanelContainer2/HBoxContainer" unique_id=1097885592]
+self_modulate = Color(0.6392157, 0.654902, 0.7607843, 1)
+layout_mode = 2
+size_flags_vertical = 4
+texture = SubResource("AtlasTexture_5j5yt")
 
 [node name="Checkpoint" type="Label" parent="UILayer/HUDMargin/HUDContainer/PanelContainer2/HBoxContainer" unique_id=46695865]
 unique_name_in_owner = true

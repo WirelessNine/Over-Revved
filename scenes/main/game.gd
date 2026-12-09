@@ -22,9 +22,12 @@ var active_checkpoints: Array[Sprite2D]
 var spawn_points: Array[float] = [-128.0, -64.0, 0.0, 64.0, 128.0]
 
 var score: int = 0
+var highscore: int = 0
 var checkpoint: float = 1.0
 var distance_traveled: float = 0.0
 var vehicle_spawn_level: float = 1.0
+
+var game_started: bool = false
 
 @onready var road_parallax: Parallax2D = %Road
 @onready var grass_parallax: Parallax2D = %Grass
@@ -36,6 +39,9 @@ var vehicle_spawn_level: float = 1.0
 @onready var camera: Camera2D = %Camera
 
 @onready var ui_layer: CanvasLayer = %UILayer
+@onready var ui_animation: AnimationPlayer = %UIAnimation
+
+@onready var highscore_label: Label = %Highscore
 
 
 func _ready() -> void:
@@ -54,6 +60,56 @@ func _physics_process(delta: float) -> void:
 		checkpoint,
 		get_next_checkpoint_progress(),
 	)
+
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"forward"):
+		start_game()
+	elif event.is_action_pressed(&"restart"):
+		restart_game()
+
+
+func start_game() -> void:
+	if game_started:
+		return
+
+	game_started = true
+	ui_animation.play(&"start")
+
+	player_vehicle.can_drive = true
+
+
+func restart_game() -> void:
+	if not game_started:
+		return
+
+	game_started = false
+	player_vehicle.can_drive = false
+
+	Transition.fade_in()
+
+	await Transition.transition_finished
+
+	ui_animation.play(&"RESET")
+	player_vehicle.reset()
+	player_vehicle.position.x = 0.0
+	highscore_label.text = "HIGHSCORE: %d" % highscore
+
+	score = 0
+	distance_traveled = 0
+	checkpoint = 1.0
+	vehicle_spawn_level = 1.0
+
+	for x: ObstacleVehicle in active_vehicles:
+		x.queue_free()
+
+	active_vehicles.clear()
+
+	Transition.fade_out()
+
+
+func set_highscore(value: int) -> void:
+	highscore = maxi(value, highscore)
 
 
 func set_parallax_speed(value: float) -> void:
@@ -162,6 +218,7 @@ func _motion_process(delta: float) -> void:
 		checkpoint += 1
 		score += SCORE_PER_CHECKPOINT
 		spawn_checkpoint_sprite()
+		set_highscore(score)
 
 	if distance_traveled >= get_next_vehicle_spawn_distance():
 		vehicle_spawn_level += 1

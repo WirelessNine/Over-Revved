@@ -22,6 +22,8 @@ var steer_direction: float = 0.0
 var steer_force: float = 0.0
 var speed: float
 
+var can_drive: bool = false
+
 @onready var body: Sprite2D = %Body
 @onready var left_wheel: Sprite2D = %LeftWheel
 @onready var right_wheel: Sprite2D = %RightWheel
@@ -33,6 +35,12 @@ func _physics_process(delta: float) -> void:
 	_handle_visuals(delta)
 
 	move_and_slide()
+
+
+func reset() -> void:
+	speed = 0.0
+	steer_direction = 0.0
+	steer_force = 0.0
 
 
 func _handle_steering(delta: float) -> void:
@@ -55,6 +63,9 @@ func _handle_steering(delta: float) -> void:
 
 func _handle_acceleration(delta: float) -> void:
 	var is_accelerating: bool = Input.is_action_pressed(&"forward")
+
+	if not can_drive:
+		is_accelerating = false
 
 	if is_accelerating:
 		speed += ACCEL_RATE * delta

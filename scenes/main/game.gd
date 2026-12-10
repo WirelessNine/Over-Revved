@@ -18,6 +18,8 @@ var vehicle_spawn_level: float = 1.0
 
 var parallaxes: Array[Parallax2D]
 
+var _nitro_charge_sfx_played: bool = false
+
 @onready var parallax_root: Node2D = %ParallaxRoot
 
 @onready var player: Player2D = %Player
@@ -27,6 +29,12 @@ var parallaxes: Array[Parallax2D]
 @onready var message_animator: AnimationPlayer = %MessageAnimator
 
 @onready var message_label: Label = %Message
+
+@onready var start_sfx: AudioStreamPlayer = %StartSFX
+@onready var checkpoint_sfx: AudioStreamPlayer = %CheckpointSFX
+@onready var explosion_sfx: AudioStreamPlayer = %ExplosionSFX
+@onready var nitro_sfx: AudioStreamPlayer = %NitroSFX
+@onready var nitro_charged_sfx: AudioStreamPlayer = %NitroChargedSFX
 
 
 func _ready() -> void:
@@ -57,6 +65,7 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"nitro") and Globals.nitro >= 100.0 and not player.is_nitro_active:
 		show_message(NITRO_MESSAGES.pick_random(), Color(0.28, 0.94, 1.0, 1.0))
 		player.is_nitro_active = true
+		nitro_sfx.play()
 
 
 func process_environment(delta: float) -> void:
@@ -88,11 +97,17 @@ func process_data(delta: float) -> void:
 
 	if not player.is_nitro_active:
 		Globals.add_nitro(delta)
+
+		if Globals.nitro >= 99.0 and not _nitro_charge_sfx_played:
+			_nitro_charge_sfx_played = true
+			nitro_charged_sfx.play()
+
 	else:
 		Globals.remove_nitro(delta)
 
 		if Globals.nitro <= 0.0:
 			player.is_nitro_active = false
+			_nitro_charge_sfx_played = false
 
 	Globals.remove_time(delta)
 
@@ -107,6 +122,7 @@ func process_data(delta: float) -> void:
 		Globals.add_time()
 
 		spawn_checkpoint_sprite()
+		checkpoint_sfx.play()
 
 	if Globals.distance_traveled >= get_next_vehicle_spawn_distance():
 		vehicle_spawn_level += 1
@@ -123,6 +139,7 @@ func start_game() -> void:
 	has_started = true
 
 	ui_animation.play(&"start")
+	start_sfx.play()
 	show_message("Go!", Color(0.499, 0.88, 0.361, 1.0))
 
 	player.can_drive = true
@@ -192,6 +209,8 @@ func spawn_vehicle(pos: float) -> void:
 	vehicle.randomize_stats()
 	vehicle.global_position.x = pos
 	vehicle.global_position.y = -800.0 - randf_range(0.0, 500.0)
+
+	vehicle.exploded.connect(explosion_sfx.play)
 
 	active_motion_nodes.append(vehicle)
 	add_child(vehicle)

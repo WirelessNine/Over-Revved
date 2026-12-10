@@ -14,6 +14,12 @@
 [ext_resource type="Script" uid="uid://beo13hfu35oni" path="res://scenes/main/camera.gd" id="11_kb4no"]
 [ext_resource type="Theme" uid="uid://dks52fsv3f182" path="res://resources/theme/default.tres" id="11_mg4hm"]
 [ext_resource type="Texture2D" uid="uid://d1h1hw1xx0qq0" path="res://assets/spritesheets/default_theme.png" id="12_4b4yl"]
+[ext_resource type="AudioStream" uid="uid://jiqrdynxpdec" path="res://assets/audio/source/start.wav" id="15_cgagh"]
+[ext_resource type="AudioStream" uid="uid://c770jfug28aqn" path="res://assets/audio/explosion_random.tres" id="16_c8nfc"]
+[ext_resource type="AudioStream" uid="uid://2fjcf5t8ynlj" path="res://assets/audio/source/checkpoint.wav" id="17_6lv7u"]
+[ext_resource type="AudioStream" uid="uid://vmq2e11klhjw" path="res://assets/audio/nitro_random.tres" id="17_oxcik"]
+[ext_resource type="AudioStream" uid="uid://dkllavxb3fv3x" path="res://assets/audio/nitro_charged_random.tres" id="18_obhq2"]
+[ext_resource type="AudioStream" uid="uid://dp1asummtni3e" path="res://assets/audio/source/time.wav" id="19_oxav3"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_b1x3f"]
 normal = Vector2(1, 0)
@@ -263,7 +269,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_6lv7u"]
 resource_name = "pulse"
-length = 3.0000000000000004
+length = 3.5000000000000004
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -276,6 +282,45 @@ tracks/0/keys = {
 "update": 0,
 "values": [Color(1, 0.32999998, 0.32999998, 1), Color(1, 1, 1, 1), Color(1, 0.32999998, 0.32999998, 1), Color(1, 1, 1, 1), Color(1, 0.32999998, 0.32999998, 1), Color(1, 1, 1, 1), Color(1, 0.32999998, 0.32999998, 1)]
 }
+tracks/1/type = "audio"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("%InterfaceLayer/../TimeSFX")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("19_oxav3")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("19_oxav3")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("19_oxav3")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("19_oxav3")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("19_oxav3")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("19_oxav3")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("19_oxav3")
+}],
+"times": PackedFloat32Array(0, 0.5, 1, 1.5000001, 2, 2.5000002, 3)
+}
+tracks/1/use_blend = true
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_8k4wh"]
 _data = {
@@ -694,3 +739,29 @@ speed_scale = 3.0
 [node name="TimeAnimator" type="AnimationPlayer" parent="InterfaceLayer" unique_id=1012601805]
 unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_8k4wh")
+
+[node name="StartSFX" type="AudioStreamPlayer" parent="." unique_id=1888701870]
+unique_name_in_owner = true
+stream = ExtResource("15_cgagh")
+
+[node name="CheckpointSFX" type="AudioStreamPlayer" parent="." unique_id=996178657]
+unique_name_in_owner = true
+stream = ExtResource("17_6lv7u")
+volume_db = 1.0
+
+[node name="ExplosionSFX" type="AudioStreamPlayer" parent="." unique_id=1629325275]
+unique_name_in_owner = true
+stream = ExtResource("16_c8nfc")
+max_polyphony = 3
+
+[node name="NitroSFX" type="AudioStreamPlayer" parent="." unique_id=1976245831]
+unique_name_in_owner = true
+stream = ExtResource("17_oxcik")
+volume_db = -7.0
+
+[node name="NitroChargedSFX" type="AudioStreamPlayer" parent="." unique_id=1780643165]
+unique_name_in_owner = true
+stream = ExtResource("18_obhq2")
+
+[node name="TimeSFX" type="AudioStreamPlayer" parent="." unique_id=807246671]
+pitch_scale = 2.0

@@ -1,6 +1,8 @@
 class_name ObstacleVehicle
 extends Area2D
 
+signal exploded
+
 const SPEED: float = -600.0
 
 @export var variants: Array[AtlasTexture]
@@ -32,6 +34,8 @@ func explode() -> void:
 	tween.tween_property(sprite, ^"modulate:a", 0.0, 0.2)
 
 	particles.emitting = true
+
+	exploded.emit()
 
 
 func randomize_stats() -> void:

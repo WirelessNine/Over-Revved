@@ -1,0 +1,8 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://dkllavxb3fv3x"]
+
+[ext_resource type="AudioStream" uid="uid://dq0lk6jf7d564" path="res://assets/audio/source/nitro_charged.wav" id="1_q7stg"]
+
+[resource]
+random_pitch = 1.122462
+streams_count = 1
+stream_0/stream = ExtResource("1_q7stg")

@@ -37,6 +37,7 @@ var is_dead: bool = false
 @onready var explosion_particles: GPUParticles2D = %Explosion
 @onready var nitro_particles: GPUParticles2D = %Nitro
 @onready var animation: AnimationPlayer = %Animation
+@onready var explosion_sfx: AudioStreamPlayer = %ExplosionSFX
 
 
 func _physics_process(delta: float) -> void:
@@ -83,6 +84,7 @@ func explode() -> void:
 	tween.tween_property(body, ^"modulate:a", 0.0, 0.2)
 
 	explosion_particles.emitting = true
+	explosion_sfx.play()
 
 
 func _handle_steering(delta: float) -> void:

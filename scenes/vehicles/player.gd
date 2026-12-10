@@ -34,7 +34,8 @@ var is_dead: bool = false
 @onready var body: Sprite2D = %Body
 @onready var left_wheel: Sprite2D = %LeftWheel
 @onready var right_wheel: Sprite2D = %RightWheel
-@onready var particles: GPUParticles2D = %Explosion
+@onready var explosion_particles: GPUParticles2D = %Explosion
+@onready var nitro_particles: GPUParticles2D = %Nitro
 @onready var animation: AnimationPlayer = %Animation
 
 
@@ -81,7 +82,7 @@ func explode() -> void:
 	tween.tween_property(body, ^"scale", Vector2.ZERO, 0.2)
 	tween.tween_property(body, ^"modulate:a", 0.0, 0.2)
 
-	particles.emitting = true
+	explosion_particles.emitting = true
 
 
 func _handle_steering(delta: float) -> void:
@@ -146,6 +147,8 @@ func _handle_visuals(delta: float) -> void:
 	left_wheel.rotation = lerp_angle(left_wheel.rotation, target_wheel_rotation, wheel_weight)
 	right_wheel.rotation = lerp_angle(right_wheel.rotation, target_wheel_rotation, wheel_weight)
 	body.rotation = lerp_angle(body.rotation, target_body_rotation, body_weight)
+
+	nitro_particles.emitting = is_nitro_active
 
 
 func _on_animation_animation_finished() -> void:

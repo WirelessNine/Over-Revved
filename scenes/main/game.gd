@@ -135,8 +135,9 @@ func restart_game() -> void:
 		return
 
 	is_restarting = true
-
 	player.can_drive = false
+	player.explode()
+	camera.shake_strength = 15.0
 
 	Transition.fade_in()
 

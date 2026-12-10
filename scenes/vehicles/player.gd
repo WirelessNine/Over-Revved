@@ -29,10 +29,12 @@ var can_drive: bool = false
 var is_slowed_down: bool = false
 var is_immune: bool = false
 var is_nitro_active: bool = false
+var is_dead: bool = false
 
 @onready var body: Sprite2D = %Body
 @onready var left_wheel: Sprite2D = %LeftWheel
 @onready var right_wheel: Sprite2D = %RightWheel
+@onready var particles: GPUParticles2D = %Explosion
 @onready var animation: AnimationPlayer = %Animation
 
 
@@ -65,6 +67,23 @@ func damage() -> void:
 	is_slowed_down = false
 
 
+func explode() -> void:
+	if is_dead:
+		return
+
+	is_dead = true
+
+	var tween: Tween = create_tween()
+
+	tween.set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	tween.set_parallel(true)
+
+	tween.tween_property(body, ^"scale", Vector2.ZERO, 0.2)
+	tween.tween_property(body, ^"modulate:a", 0.0, 0.2)
+
+	particles.emitting = true
+
+
 func _handle_steering(delta: float) -> void:
 	steer_direction = Input.get_axis(&"left", &"right")
 
@@ -80,13 +99,17 @@ func _handle_steering(delta: float) -> void:
 	var turn_weight: float = 1.0 - exp(-turn_force * delta)
 
 	var target_velocity_x: float = steer_force * STEER_SPEED
+
+	if not can_drive or is_dead:
+		target_velocity_x = 0.0
+
 	velocity.x = lerpf(velocity.x, target_velocity_x, turn_weight)
 
 
 func _handle_acceleration(delta: float) -> void:
 	var is_accelerating: bool = Input.is_action_pressed(&"forward")
 
-	if not can_drive:
+	if not can_drive or is_dead:
 		is_accelerating = false
 	elif is_nitro_active:
 		is_accelerating = true

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cligj8bo5vrom" path="res://scenes/vehicles/player.gd" id="1_fcci4"]
 [ext_resource type="Texture2D" uid="uid://5w25ljfeitsj" path="res://resources/textures/vehicles/player_vehicle.tres" id="2_hdkfc"]
 [ext_resource type="Texture2D" uid="uid://dehi2he4qyn5c" path="res://resources/textures/vehicles/wheel.tres" id="3_h6q7k"]
+[ext_resource type="PackedScene" uid="uid://bmoc07ak7pcfm" path="res://scenes/components/explosion_particles.tscn" id="4_hdkfc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nlw5g"]
 size = Vector2(31, 71)
@@ -83,6 +84,9 @@ collision_mask = 4
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1882720093]
 position = Vector2(0, -4)
 shape = SubResource("RectangleShape2D_cexsg")
+
+[node name="Explosion" parent="." unique_id=201951217 instance=ExtResource("4_hdkfc")]
+unique_name_in_owner = true
 
 [node name="Animation" type="AnimationPlayer" parent="." unique_id=1953948206]
 unique_name_in_owner = true

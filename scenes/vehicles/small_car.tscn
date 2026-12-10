@@ -1,21 +1,21 @@
 [gd_scene format=3 uid="uid://b0atxbyl1uy8g"]
 
-[ext_resource type="Script" uid="uid://bwmfgakmjoxqo" path="res://scenes/objects/obstacle_vehicle.gd" id="1_xjtnh"]
+[ext_resource type="Script" uid="uid://bwmfgakmjoxqo" path="res://scenes/vehicles/obstacle_vehicle.gd" id="1_xjtnh"]
 [ext_resource type="Texture2D" uid="uid://v27t8xe8j6pw" path="res://resources/textures/vehicles/green_car_01.tres" id="2_1e4pk"]
 [ext_resource type="Texture2D" uid="uid://c34qrcu3wir25" path="res://resources/textures/vehicles/pink_car_01.tres" id="2_5w4ea"]
 [ext_resource type="Texture2D" uid="uid://d3m3rgx77ls6o" path="res://resources/textures/vehicles/orange_car_01.tres" id="4_wh3x6"]
+[ext_resource type="PackedScene" uid="uid://bmoc07ak7pcfm" path="res://scenes/components/explosion_particles.tscn" id="5_pqc52"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hwcaa"]
 size = Vector2(20, 51)
 
-[node name="SmallCar" type="Area2D" unique_id=395777056 node_paths=PackedStringArray("sprite")]
+[node name="SmallCar" type="Area2D" unique_id=395777056 node_paths=PackedStringArray("sprite", "particles")]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("1_xjtnh")
 variants = Array[AtlasTexture]([ExtResource("2_5w4ea"), ExtResource("2_1e4pk"), ExtResource("4_wh3x6")])
 sprite = NodePath("Sprite")
-min_speed = 400.0
-max_speed = 600.0
+particles = NodePath("Explosion")
 metadata/_custom_type_script = "uid://bwmfgakmjoxqo"
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=281917214]
@@ -24,3 +24,5 @@ texture = ExtResource("2_1e4pk")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1865078653]
 position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_hwcaa")
+
+[node name="Explosion" parent="." unique_id=201951217 instance=ExtResource("5_pqc52")]

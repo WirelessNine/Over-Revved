@@ -1,0 +1,41 @@
+[gd_resource type="ParticleProcessMaterial" format=3 uid="uid://ddlmjpsftqmc"]
+
+[sub_resource type="Curve" id="Curve_54k28"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.24025974, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_lb0ku"]
+curve = SubResource("Curve_54k28")
+
+[sub_resource type="Gradient" id="Gradient_bstux"]
+offsets = PackedFloat32Array(0, 0.671875, 1)
+colors = PackedColorArray(1, 0.9615, 0.23000002, 1, 0.92828125, 0.60780704, 0.16776407, 1, 0.82, 0.073799975, 0.073799975, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ljlus"]
+gradient = SubResource("Gradient_bstux")
+
+[sub_resource type="Curve" id="Curve_ljlus"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_bstux"]
+curve = SubResource("Curve_ljlus")
+
+[resource]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 10.0
+spread = 180.0
+initial_velocity_max = 72.92
+gravity = Vector3(0, 0, 0)
+radial_accel_min = 40.629997
+radial_accel_max = 67.71
+tangential_accel_min = 12.499997
+tangential_accel_max = 12.499997
+damping_min = 65.626
+damping_max = 78.648
+scale_min = 10.0
+scale_max = 20.0
+scale_curve = SubResource("CurveTexture_bstux")
+color_ramp = SubResource("GradientTexture1D_ljlus")
+alpha_curve = SubResource("CurveTexture_lb0ku")

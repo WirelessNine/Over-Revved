@@ -9,8 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://8b1hwhw3ryc7" path="res://resources/textures/environment/fence_left.tres" id="6_oxcik"]
 [ext_resource type="Texture2D" uid="uid://r00lt81grael" path="res://resources/textures/environment/tree.tres" id="7_obhq2"]
 [ext_resource type="Texture2D" uid="uid://c6fqtqakyqqdf" path="res://resources/textures/environment/sidewalk.tres" id="8_oxav3"]
-[ext_resource type="PackedScene" uid="uid://byavwjynldan" path="res://scenes/objects/player_vehicle.tscn" id="9_6lv7u"]
-[ext_resource type="Script" uid="uid://8bkh2ewq15o0" path="res://scenes/main/ui_layer.gd" id="10_8k4wh"]
+[ext_resource type="PackedScene" uid="uid://byavwjynldan" path="res://scenes/vehicles/player.tscn" id="9_6lv7u"]
+[ext_resource type="Script" uid="uid://8bkh2ewq15o0" path="res://scenes/main/interface_layer.gd" id="10_8k4wh"]
 [ext_resource type="Theme" uid="uid://dks52fsv3f182" path="res://resources/theme/default.tres" id="11_mg4hm"]
 [ext_resource type="Texture2D" uid="uid://d1h1hw1xx0qq0" path="res://assets/spritesheets/default_theme.png" id="12_4b4yl"]
 
@@ -147,10 +147,11 @@ _data = {
 [node name="Game" type="Node" unique_id=1799291178]
 script = ExtResource("1_5j5yt")
 
-[node name="Floor" type="Node2D" parent="." unique_id=528566045]
-z_index = -1
+[node name="ParallaxRoot" type="Node2D" parent="." unique_id=528566045]
+unique_name_in_owner = true
+z_index = -2
 
-[node name="Road" type="Parallax2D" parent="Floor" unique_id=1259979545]
+[node name="Road" type="Parallax2D" parent="ParallaxRoot" unique_id=1259979545]
 unique_name_in_owner = true
 z_index = -1
 repeat_size = Vector2(0, 63.5)
@@ -158,32 +159,32 @@ repeat_times = 12
 follow_viewport = false
 ignore_camera_scroll = true
 
-[node name="Left" type="Sprite2D" parent="Floor/Road" unique_id=1906296107]
+[node name="Left" type="Sprite2D" parent="ParallaxRoot/Road" unique_id=1906296107]
 position = Vector2(-160, -130)
 texture = ExtResource("1_y58yt")
 centered = false
 
-[node name="MiddleLeft" type="Sprite2D" parent="Floor/Road" unique_id=1002614699]
+[node name="MiddleLeft" type="Sprite2D" parent="ParallaxRoot/Road" unique_id=1002614699]
 position = Vector2(-96, -130)
 texture = ExtResource("2_5j5yt")
 centered = false
 
-[node name="Middle" type="Sprite2D" parent="Floor/Road" unique_id=569127860]
+[node name="Middle" type="Sprite2D" parent="ParallaxRoot/Road" unique_id=569127860]
 position = Vector2(-32, -130)
 texture = ExtResource("2_5j5yt")
 centered = false
 
-[node name="MiddleRight" type="Sprite2D" parent="Floor/Road" unique_id=891256651]
+[node name="MiddleRight" type="Sprite2D" parent="ParallaxRoot/Road" unique_id=891256651]
 position = Vector2(32, -130)
 texture = ExtResource("2_5j5yt")
 centered = false
 
-[node name="Right" type="Sprite2D" parent="Floor/Road" unique_id=7695158]
+[node name="Right" type="Sprite2D" parent="ParallaxRoot/Road" unique_id=7695158]
 position = Vector2(96, -130)
 texture = ExtResource("3_kb4no")
 centered = false
 
-[node name="Grass" type="Parallax2D" parent="Floor" unique_id=1695935173]
+[node name="Grass" type="Parallax2D" parent="ParallaxRoot" unique_id=1695935173]
 unique_name_in_owner = true
 z_index = -1
 repeat_size = Vector2(0, 79)
@@ -191,37 +192,37 @@ repeat_times = 8
 follow_viewport = false
 ignore_camera_scroll = true
 
-[node name="Left" type="Sprite2D" parent="Floor/Grass" unique_id=2013809418]
+[node name="Left" type="Sprite2D" parent="ParallaxRoot/Grass" unique_id=2013809418]
 position = Vector2(-240, -130)
 texture = ExtResource("4_cgagh")
 centered = false
 
-[node name="Left2" type="Sprite2D" parent="Floor/Grass" unique_id=1560677729]
+[node name="Left2" type="Sprite2D" parent="ParallaxRoot/Grass" unique_id=1560677729]
 position = Vector2(-320, -130)
 texture = ExtResource("4_cgagh")
 centered = false
 
-[node name="Left3" type="Sprite2D" parent="Floor/Grass" unique_id=1993824322]
+[node name="Left3" type="Sprite2D" parent="ParallaxRoot/Grass" unique_id=1993824322]
 position = Vector2(-400, -130)
 texture = ExtResource("4_cgagh")
 centered = false
 
-[node name="Right" type="Sprite2D" parent="Floor/Grass" unique_id=103445081]
+[node name="Right" type="Sprite2D" parent="ParallaxRoot/Grass" unique_id=103445081]
 position = Vector2(320, -130)
 texture = ExtResource("4_cgagh")
 centered = false
 
-[node name="Right2" type="Sprite2D" parent="Floor/Grass" unique_id=20277942]
+[node name="Right2" type="Sprite2D" parent="ParallaxRoot/Grass" unique_id=20277942]
 position = Vector2(240, -130)
 texture = ExtResource("4_cgagh")
 centered = false
 
-[node name="Right3" type="Sprite2D" parent="Floor/Grass" unique_id=1468917085]
+[node name="Right3" type="Sprite2D" parent="ParallaxRoot/Grass" unique_id=1468917085]
 position = Vector2(160, -130)
 texture = ExtResource("4_cgagh")
 centered = false
 
-[node name="Fence" type="Parallax2D" parent="Floor" unique_id=2040405467]
+[node name="Fence" type="Parallax2D" parent="ParallaxRoot" unique_id=2040405467]
 unique_name_in_owner = true
 z_index = -1
 repeat_size = Vector2(0, 64)
@@ -229,17 +230,17 @@ repeat_times = 12
 follow_viewport = false
 ignore_camera_scroll = true
 
-[node name="Right" type="Sprite2D" parent="Floor/Fence" unique_id=1338909231]
+[node name="Right" type="Sprite2D" parent="ParallaxRoot/Fence" unique_id=1338909231]
 position = Vector2(160, -130)
 texture = ExtResource("5_c8nfc")
 centered = false
 
-[node name="Left" type="Sprite2D" parent="Floor/Fence" unique_id=1916906174]
+[node name="Left" type="Sprite2D" parent="ParallaxRoot/Fence" unique_id=1916906174]
 position = Vector2(-176, -130)
 texture = ExtResource("6_oxcik")
 centered = false
 
-[node name="Trees" type="Parallax2D" parent="Floor" unique_id=444689447]
+[node name="Trees" type="Parallax2D" parent="ParallaxRoot" unique_id=444689447]
 unique_name_in_owner = true
 z_index = -1
 repeat_size = Vector2(0, 256)
@@ -247,17 +248,17 @@ repeat_times = 2
 follow_viewport = false
 ignore_camera_scroll = true
 
-[node name="Right" type="Sprite2D" parent="Floor/Trees" unique_id=1243959743]
+[node name="Right" type="Sprite2D" parent="ParallaxRoot/Trees" unique_id=1243959743]
 position = Vector2(178, -130)
 texture = ExtResource("7_obhq2")
 centered = false
 
-[node name="Left" type="Sprite2D" parent="Floor/Trees" unique_id=784239956]
+[node name="Left" type="Sprite2D" parent="ParallaxRoot/Trees" unique_id=784239956]
 position = Vector2(-262, -130)
 texture = ExtResource("7_obhq2")
 centered = false
 
-[node name="Sidewalk" type="Parallax2D" parent="Floor" unique_id=574684512]
+[node name="Sidewalk" type="Parallax2D" parent="ParallaxRoot" unique_id=574684512]
 unique_name_in_owner = true
 z_index = -1
 repeat_size = Vector2(0, 48)
@@ -265,49 +266,49 @@ repeat_times = 12
 follow_viewport = false
 ignore_camera_scroll = true
 
-[node name="Right" type="Sprite2D" parent="Floor/Sidewalk" unique_id=1145326409]
+[node name="Right" type="Sprite2D" parent="ParallaxRoot/Sidewalk" unique_id=1145326409]
 position = Vector2(272, -130)
 texture = ExtResource("8_oxav3")
 centered = false
 
-[node name="Right2" type="Sprite2D" parent="Floor/Sidewalk" unique_id=2146565840]
+[node name="Right2" type="Sprite2D" parent="ParallaxRoot/Sidewalk" unique_id=2146565840]
 position = Vector2(320, -130)
 texture = ExtResource("8_oxav3")
 centered = false
 
-[node name="Right3" type="Sprite2D" parent="Floor/Sidewalk" unique_id=1805215454]
+[node name="Right3" type="Sprite2D" parent="ParallaxRoot/Sidewalk" unique_id=1805215454]
 position = Vector2(368, -130)
 texture = ExtResource("8_oxav3")
 centered = false
 
-[node name="Left" type="Sprite2D" parent="Floor/Sidewalk" unique_id=259498743]
+[node name="Left" type="Sprite2D" parent="ParallaxRoot/Sidewalk" unique_id=259498743]
 position = Vector2(-320, -130)
 texture = ExtResource("8_oxav3")
 centered = false
 flip_h = true
 
-[node name="Left2" type="Sprite2D" parent="Floor/Sidewalk" unique_id=844277769]
+[node name="Left2" type="Sprite2D" parent="ParallaxRoot/Sidewalk" unique_id=844277769]
 position = Vector2(-368, -130)
 texture = ExtResource("8_oxav3")
 centered = false
 flip_h = true
 
-[node name="Left3" type="Sprite2D" parent="Floor/Sidewalk" unique_id=1399714926]
+[node name="Left3" type="Sprite2D" parent="ParallaxRoot/Sidewalk" unique_id=1399714926]
 position = Vector2(-416, -130)
 texture = ExtResource("8_oxav3")
 centered = false
 flip_h = true
 
-[node name="Border" type="StaticBody2D" parent="Floor" unique_id=963006392]
+[node name="Border" type="StaticBody2D" parent="ParallaxRoot" unique_id=963006392]
 collision_mask = 0
 
-[node name="LeftCollision" type="CollisionShape2D" parent="Floor/Border" unique_id=256914371]
+[node name="LeftCollision" type="CollisionShape2D" parent="ParallaxRoot/Border" unique_id=256914371]
 shape = SubResource("WorldBoundaryShape2D_b1x3f")
 
-[node name="RightCollision" type="CollisionShape2D" parent="Floor/Border" unique_id=573546403]
+[node name="RightCollision" type="CollisionShape2D" parent="ParallaxRoot/Border" unique_id=573546403]
 shape = SubResource("WorldBoundaryShape2D_a8run")
 
-[node name="PlayerVehicle" parent="." unique_id=377515778 instance=ExtResource("9_6lv7u")]
+[node name="Player" parent="." unique_id=377515778 instance=ExtResource("9_6lv7u")]
 unique_name_in_owner = true
 position = Vector2(-1, 4)
 
@@ -316,11 +317,11 @@ unique_name_in_owner = true
 position = Vector2(0, -100)
 process_callback = 0
 
-[node name="UILayer" type="CanvasLayer" parent="." unique_id=1487102260]
+[node name="InterfaceLayer" type="CanvasLayer" parent="." unique_id=1487102260]
 unique_name_in_owner = true
 script = ExtResource("10_8k4wh")
 
-[node name="HUDMargin" type="MarginContainer" parent="UILayer" unique_id=686767923]
+[node name="HUDMargin" type="MarginContainer" parent="InterfaceLayer" unique_id=686767923]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -332,7 +333,7 @@ theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 
-[node name="HUDContainer" type="VBoxContainer" parent="UILayer/HUDMargin" unique_id=544721689]
+[node name="HUDContainer" type="VBoxContainer" parent="InterfaceLayer/HUDMargin" unique_id=544721689]
 custom_minimum_size = Vector2(135, 0)
 layout_mode = 2
 size_flags_horizontal = 8
@@ -341,17 +342,17 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(151, 0)
 theme_type_variation = &"v_box_inner"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="UILayer/HUDMargin/HUDContainer" unique_id=1514019067]
+[node name="NitroHBox" type="HBoxContainer" parent="InterfaceLayer/HUDMargin/HUDContainer" unique_id=1514019067]
 layout_mode = 2
 theme_override_constants/separation = 2
 
-[node name="Icon" type="TextureRect" parent="UILayer/HUDMargin/HUDContainer/HBoxContainer" unique_id=1459556605]
+[node name="Icon" type="TextureRect" parent="InterfaceLayer/HUDMargin/HUDContainer/NitroHBox" unique_id=1459556605]
 self_modulate = Color(0.3019608, 0.9647059, 1, 1)
 layout_mode = 2
 size_flags_vertical = 4
 texture = SubResource("AtlasTexture_cgagh")
 
-[node name="NitroProgress" type="TextureProgressBar" parent="UILayer/HUDMargin/HUDContainer/HBoxContainer" unique_id=1347739545]
+[node name="NitroProgress" type="TextureProgressBar" parent="InterfaceLayer/HUDMargin/HUDContainer/NitroHBox" unique_id=1347739545]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
@@ -368,39 +369,39 @@ texture_under = SubResource("AtlasTexture_th5th")
 texture_progress = SubResource("AtlasTexture_7smn1")
 tint_progress = Color(0.3, 0.96500003, 1, 1)
 
-[node name="PanelContainer2" type="PanelContainer" parent="UILayer/HUDMargin/HUDContainer" unique_id=875691377]
+[node name="CheckpointPanel" type="PanelContainer" parent="InterfaceLayer/HUDMargin/HUDContainer" unique_id=875691377]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UILayer/HUDMargin/HUDContainer/PanelContainer2" unique_id=679105741]
+[node name="CheckpointVBox" type="VBoxContainer" parent="InterfaceLayer/HUDMargin/HUDContainer/CheckpointPanel" unique_id=679105741]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="UILayer/HUDMargin/HUDContainer/PanelContainer2/VBoxContainer" unique_id=1793927613]
+[node name="ValueHBox" type="HBoxContainer" parent="InterfaceLayer/HUDMargin/HUDContainer/CheckpointPanel/CheckpointVBox" unique_id=1793927613]
 layout_mode = 2
 
-[node name="Time" type="Label" parent="UILayer/HUDMargin/HUDContainer/PanelContainer2/VBoxContainer/HBoxContainer" unique_id=1052113676]
+[node name="Time" type="Label" parent="InterfaceLayer/HUDMargin/HUDContainer/CheckpointPanel/CheckpointVBox/ValueHBox" unique_id=1052113676]
 unique_name_in_owner = true
 layout_mode = 2
 text = "8.88"
 
-[node name="Label" type="Label" parent="UILayer/HUDMargin/HUDContainer/PanelContainer2/VBoxContainer/HBoxContainer" unique_id=1411728436]
+[node name="Label" type="Label" parent="InterfaceLayer/HUDMargin/HUDContainer/CheckpointPanel/CheckpointVBox/ValueHBox" unique_id=1411728436]
 self_modulate = Color(0.6392157, 0.654902, 0.7607843, 1)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "s"
 
-[node name="Icon" type="TextureRect" parent="UILayer/HUDMargin/HUDContainer/PanelContainer2/VBoxContainer/HBoxContainer" unique_id=1097885592]
+[node name="Icon" type="TextureRect" parent="InterfaceLayer/HUDMargin/HUDContainer/CheckpointPanel/CheckpointVBox/ValueHBox" unique_id=1097885592]
 self_modulate = Color(0.6392157, 0.654902, 0.7607843, 1)
 layout_mode = 2
 size_flags_vertical = 4
 texture = SubResource("AtlasTexture_5j5yt")
 
-[node name="Checkpoint" type="Label" parent="UILayer/HUDMargin/HUDContainer/PanelContainer2/VBoxContainer/HBoxContainer" unique_id=46695865]
+[node name="Checkpoint" type="Label" parent="InterfaceLayer/HUDMargin/HUDContainer/CheckpointPanel/CheckpointVBox/ValueHBox" unique_id=46695865]
 unique_name_in_owner = true
 layout_mode = 2
 text = "1"
 horizontal_alignment = 1
 
-[node name="CheckpointProgress" type="TextureProgressBar" parent="UILayer/HUDMargin/HUDContainer/PanelContainer2/VBoxContainer" unique_id=1085725891]
+[node name="CheckpointProgress" type="TextureProgressBar" parent="InterfaceLayer/HUDMargin/HUDContainer/CheckpointPanel/CheckpointVBox" unique_id=1085725891]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 5)
 layout_mode = 2
@@ -414,24 +415,24 @@ texture_progress = SubResource("AtlasTexture_kb4no")
 tint_under = Color(0.078431375, 0.09411765, 0.18039216, 1)
 tint_progress = Color(1, 0.84599996, 0.56, 1)
 
-[node name="PanelContainer" type="PanelContainer" parent="UILayer/HUDMargin/HUDContainer" unique_id=1533006424]
+[node name="SpeedPanel" type="PanelContainer" parent="InterfaceLayer/HUDMargin/HUDContainer" unique_id=1533006424]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UILayer/HUDMargin/HUDContainer/PanelContainer" unique_id=393371296]
+[node name="SpeedVBox" type="VBoxContainer" parent="InterfaceLayer/HUDMargin/HUDContainer/SpeedPanel" unique_id=393371296]
 layout_mode = 2
 theme_override_constants/separation = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="UILayer/HUDMargin/HUDContainer/PanelContainer/VBoxContainer" unique_id=1942661181]
+[node name="SpeedHBox" type="HBoxContainer" parent="InterfaceLayer/HUDMargin/HUDContainer/SpeedPanel/SpeedVBox" unique_id=1942661181]
 layout_mode = 2
 alignment = 1
 
-[node name="Speed" type="Label" parent="UILayer/HUDMargin/HUDContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1477436955]
+[node name="Speed" type="Label" parent="InterfaceLayer/HUDMargin/HUDContainer/SpeedPanel/SpeedVBox/SpeedHBox" unique_id=1477436955]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "120"
 
-[node name="Label" type="Label" parent="UILayer/HUDMargin/HUDContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=912069514]
+[node name="Label" type="Label" parent="InterfaceLayer/HUDMargin/HUDContainer/SpeedPanel/SpeedVBox/SpeedHBox" unique_id=912069514]
 self_modulate = Color(0.6392157, 0.654902, 0.7607843, 1)
 layout_mode = 2
 size_flags_vertical = 8
@@ -439,43 +440,43 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(0, -2)
 text = "km/h"
 
-[node name="HSeparator" type="HSeparator" parent="UILayer/HUDMargin/HUDContainer/PanelContainer/VBoxContainer" unique_id=399682450]
+[node name="Separator" type="HSeparator" parent="InterfaceLayer/HUDMargin/HUDContainer/SpeedPanel/SpeedVBox" unique_id=399682450]
 layout_mode = 2
 theme_override_constants/separation = 1
 theme_override_styles/separator = SubResource("StyleBoxLine_5j5yt")
 
-[node name="HBoxContainer4" type="HBoxContainer" parent="UILayer/HUDMargin/HUDContainer/PanelContainer/VBoxContainer" unique_id=1453053870]
+[node name="StatsHBox" type="HBoxContainer" parent="InterfaceLayer/HUDMargin/HUDContainer/SpeedPanel/SpeedVBox" unique_id=1453053870]
 layout_mode = 2
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="UILayer/HUDMargin/HUDContainer/PanelContainer/VBoxContainer/HBoxContainer4" unique_id=1611415228]
+[node name="DistanceHBox" type="HBoxContainer" parent="InterfaceLayer/HUDMargin/HUDContainer/SpeedPanel/SpeedVBox/StatsHBox" unique_id=1611415228]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 3
 
-[node name="Icon" type="TextureRect" parent="UILayer/HUDMargin/HUDContainer/PanelContainer/VBoxContainer/HBoxContainer4/HBoxContainer2" unique_id=1048543198]
+[node name="Icon" type="TextureRect" parent="InterfaceLayer/HUDMargin/HUDContainer/SpeedPanel/SpeedVBox/StatsHBox/DistanceHBox" unique_id=1048543198]
 self_modulate = Color(0.6392157, 0.654902, 0.7607843, 1)
 layout_mode = 2
 size_flags_vertical = 4
 texture = SubResource("AtlasTexture_ouso4")
 
-[node name="DistanceTraveled" type="Label" parent="UILayer/HUDMargin/HUDContainer/PanelContainer/VBoxContainer/HBoxContainer4/HBoxContainer2" unique_id=156419543]
+[node name="DistanceTraveled" type="Label" parent="InterfaceLayer/HUDMargin/HUDContainer/SpeedPanel/SpeedVBox/StatsHBox/DistanceHBox" unique_id=156419543]
 unique_name_in_owner = true
 layout_mode = 2
 offset_transform_position = Vector2(0, -2)
 text = "6.5K"
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="UILayer/HUDMargin/HUDContainer/PanelContainer/VBoxContainer/HBoxContainer4" unique_id=376916431]
+[node name="ScoreHBox" type="HBoxContainer" parent="InterfaceLayer/HUDMargin/HUDContainer/SpeedPanel/SpeedVBox/StatsHBox" unique_id=376916431]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 3
 
-[node name="Icon" type="TextureRect" parent="UILayer/HUDMargin/HUDContainer/PanelContainer/VBoxContainer/HBoxContainer4/HBoxContainer3" unique_id=2051208899]
+[node name="Icon" type="TextureRect" parent="InterfaceLayer/HUDMargin/HUDContainer/SpeedPanel/SpeedVBox/StatsHBox/ScoreHBox" unique_id=2051208899]
 self_modulate = Color(0.6392157, 0.654902, 0.7607843, 1)
 layout_mode = 2
 size_flags_vertical = 4
 texture = SubResource("AtlasTexture_blune")
 
-[node name="Score" type="Label" parent="UILayer/HUDMargin/HUDContainer/PanelContainer/VBoxContainer/HBoxContainer4/HBoxContainer3" unique_id=1625019827]
+[node name="Score" type="Label" parent="InterfaceLayer/HUDMargin/HUDContainer/SpeedPanel/SpeedVBox/StatsHBox/ScoreHBox" unique_id=1625019827]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(45, 0)
 layout_mode = 2
@@ -483,7 +484,7 @@ size_flags_horizontal = 3
 offset_transform_position = Vector2(0, -2)
 text = "40000"
 
-[node name="Highscore" type="Label" parent="UILayer/HUDMargin" unique_id=1067564601]
+[node name="Highscore" type="Label" parent="InterfaceLayer/HUDMargin" unique_id=1067564601]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
@@ -493,7 +494,7 @@ text = "HIGHSCORE: 0"
 label_settings = SubResource("LabelSettings_kb4no")
 horizontal_alignment = 1
 
-[node name="Label" type="Label" parent="UILayer/HUDMargin" unique_id=2090995444]
+[node name="Label" type="Label" parent="InterfaceLayer/HUDMargin" unique_id=2090995444]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
@@ -502,7 +503,7 @@ text = "Accelerate to Start"
 label_settings = SubResource("LabelSettings_kb4no")
 horizontal_alignment = 1
 
-[node name="UIAnimation" type="AnimationPlayer" parent="UILayer" unique_id=827065810]
+[node name="UIAnimation" type="AnimationPlayer" parent="InterfaceLayer" unique_id=827065810]
 unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_cgagh")
 autoplay = &"RESET"

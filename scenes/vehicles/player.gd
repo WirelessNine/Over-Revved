@@ -130,5 +130,11 @@ func _on_animation_animation_finished() -> void:
 	is_immune = false
 
 
-func _on_hit_box_area_entered() -> void:
+func _on_hit_box_area_entered(area: Area2D) -> void:
+	if area.is_dead:
+		return
+
+	if not is_immune:
+		area.explode()
+
 	damage()

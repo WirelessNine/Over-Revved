@@ -11,15 +11,17 @@
 			"uuid": "f8860795-496e-4a22-9c69-8ee7c96ac140",
 			"title": "Todo",
 			"tasks": [
-				"0eed7798-a2cc-4328-8ecb-ba7e9d8d8166",
 				"48389fa1-5283-465d-80af-09a74a83dd57",
+				"0eed7798-a2cc-4328-8ecb-ba7e9d8d8166",
 				"f8edacf0-49b9-45df-b830-d66724114af7"
 			]
 		},
 		{
 			"uuid": "155b1aa9-1a26-4184-8f78-f88fd796ed73",
 			"title": "Doing",
-			"tasks": []
+			"tasks": [
+				"53b0c508-2e54-4917-9e46-44e45713ddd9"
+			]
 		},
 		{
 			"uuid": "613b27a0-4d54-45a6-8ae2-1457b1e73ce1",
@@ -166,6 +168,13 @@
 		{
 			"uuid": "27418dd1-143e-47a5-bf55-e531bfc9f929",
 			"title": "Improve UI",
+			"description": "",
+			"category": "e8e529e5-c25d-49d4-9b17-ec7629d5caac",
+			"steps": []
+		},
+		{
+			"uuid": "53b0c508-2e54-4917-9e46-44e45713ddd9",
+			"title": "Refactor code",
 			"description": "",
 			"category": "e8e529e5-c25d-49d4-9b17-ec7629d5caac",
 			"steps": []

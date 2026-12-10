@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Transition="*uid://bgwwfokimvr20"
+Globals="*uid://d08m7tmoo20uk"
 
 [display]
 

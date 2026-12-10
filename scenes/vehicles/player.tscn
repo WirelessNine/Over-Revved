@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://byavwjynldan"]
 
-[ext_resource type="Script" uid="uid://cligj8bo5vrom" path="res://scenes/objects/player_vehicle.gd" id="1_cexsg"]
-[ext_resource type="Texture2D" uid="uid://5w25ljfeitsj" path="res://resources/textures/vehicles/player_vehicle.tres" id="2_d3e07"]
-[ext_resource type="Texture2D" uid="uid://dehi2he4qyn5c" path="res://resources/textures/vehicles/wheel.tres" id="3_najyn"]
+[ext_resource type="Script" uid="uid://cligj8bo5vrom" path="res://scenes/vehicles/player.gd" id="1_fcci4"]
+[ext_resource type="Texture2D" uid="uid://5w25ljfeitsj" path="res://resources/textures/vehicles/player_vehicle.tres" id="2_hdkfc"]
+[ext_resource type="Texture2D" uid="uid://dehi2he4qyn5c" path="res://resources/textures/vehicles/wheel.tres" id="3_h6q7k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nlw5g"]
 size = Vector2(31, 71)
@@ -50,24 +50,24 @@ _data = {
 [node name="PlayerVehicle" type="CharacterBody2D" unique_id=1237179473]
 collision_layer = 2
 motion_mode = 1
-script = ExtResource("1_cexsg")
+script = ExtResource("1_fcci4")
 
 [node name="Body" type="Sprite2D" parent="." unique_id=1381923067]
 unique_name_in_owner = true
-texture = ExtResource("2_d3e07")
+texture = ExtResource("2_hdkfc")
 
 [node name="LeftWheel" type="Sprite2D" parent="Body" unique_id=803259696]
 unique_name_in_owner = true
 show_behind_parent = true
 position = Vector2(-15, -22)
-texture = ExtResource("3_najyn")
+texture = ExtResource("3_h6q7k")
 offset = Vector2(3, 0)
 
 [node name="RightWheel" type="Sprite2D" parent="Body" unique_id=1481234698]
 unique_name_in_owner = true
 show_behind_parent = true
 position = Vector2(16, -22)
-texture = ExtResource("3_najyn")
+texture = ExtResource("3_h6q7k")
 offset = Vector2(-3, 0)
 
 [node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=1870529958]
@@ -88,5 +88,5 @@ shape = SubResource("RectangleShape2D_cexsg")
 unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_qp75h")
 
-[connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered" unbinds=1]
+[connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered"]
 [connection signal="animation_finished" from="Animation" to="." method="_on_animation_animation_finished" unbinds=1]

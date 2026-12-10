@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://hrux0g334udu"]
-
-[ext_resource type="Texture2D" uid="uid://btycmiximvimj" path="res://assets/spritesheets/environment.png" id="1_853ku"]
-
-[node name="CheckpointSprite" type="Sprite2D" unique_id=351600554]
-texture = ExtResource("1_853ku")
-region_enabled = true
-region_rect = Rect2(0, 368, 352, 16)

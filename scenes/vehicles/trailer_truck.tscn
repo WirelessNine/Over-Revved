@@ -1,29 +1,33 @@
 [gd_scene format=3 uid="uid://cqndgcgxptcvu"]
 
-[ext_resource type="Script" uid="uid://bwmfgakmjoxqo" path="res://scenes/objects/obstacle_vehicle.gd" id="1_2cpja"]
+[ext_resource type="Script" uid="uid://bwmfgakmjoxqo" path="res://scenes/vehicles/obstacle_vehicle.gd" id="1_2cpja"]
 [ext_resource type="Texture2D" uid="uid://yih61bt6agdw" path="res://resources/textures/vehicles/pink_car_03.tres" id="2_6g38e"]
 [ext_resource type="Texture2D" uid="uid://bxx8smdxl7laa" path="res://resources/textures/vehicles/green_car_03.tres" id="3_dfx0p"]
 [ext_resource type="Texture2D" uid="uid://c6wwx5puuhttc" path="res://resources/textures/vehicles/orange_car_03.tres" id="4_7tb2e"]
 [ext_resource type="Texture2D" uid="uid://r0tshfistxbd" path="res://resources/textures/vehicles/trailer.tres" id="5_6g38e"]
+[ext_resource type="PackedScene" uid="uid://bmoc07ak7pcfm" path="res://scenes/components/explosion_particles.tscn" id="6_6if36"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hwcaa"]
 size = Vector2(28, 194)
 
-[node name="TrailerTruck" type="Area2D" unique_id=395777056 node_paths=PackedStringArray("sprite")]
+[node name="TrailerTruck" type="Area2D" unique_id=395777056 node_paths=PackedStringArray("sprite", "particles")]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("1_2cpja")
 variants = Array[AtlasTexture]([ExtResource("2_6g38e"), ExtResource("3_dfx0p"), ExtResource("4_7tb2e")])
 sprite = NodePath("Sprite")
+particles = NodePath("Explosion")
 metadata/_custom_type_script = "uid://bwmfgakmjoxqo"
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=281917214]
 texture = ExtResource("2_6g38e")
 
-[node name="Trailer" type="Sprite2D" parent="." unique_id=84523357]
+[node name="Trailer" type="Sprite2D" parent="Sprite" unique_id=84523357]
 position = Vector2(-1, 84)
 texture = ExtResource("5_6g38e")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1865078653]
 position = Vector2(0, 61)
 shape = SubResource("RectangleShape2D_hwcaa")
+
+[node name="Explosion" parent="." unique_id=201951217 instance=ExtResource("6_6if36")]

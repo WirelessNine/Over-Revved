@@ -60,6 +60,10 @@ region = Rect2(17, 65, 13, 13)
 outline_size = 12
 outline_color = Color(0.11764706, 0.15294118, 0.20392157, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_cgagh"]
+outline_size = 12
+outline_color = Color(0.11764706, 0.15294118, 0.20392157, 1)
+
 [sub_resource type="Animation" id="Animation_5j5yt"]
 length = 0.001
 tracks/0/type = "value"
@@ -143,6 +147,66 @@ tracks/2/keys = {
 _data = {
 &"RESET": SubResource("Animation_5j5yt"),
 &"start": SubResource("Animation_kb4no")
+}
+
+[sub_resource type="Animation" id="Animation_c8nfc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HUDMargin/Message:offset_transform_position_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HUDMargin/Message:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_cgagh"]
+resource_name = "show"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HUDMargin/Message:offset_transform_position_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.19999999, 0.8000001, 1),
+"transitions": PackedFloat32Array(0.5, 1, 0.5, 1),
+"update": 0,
+"values": [Vector2(1, 0), Vector2(0, 0), Vector2(0, 0), Vector2(-1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HUDMargin/Message:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.10000001, 0.8, 0.93333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_c8nfc"]
+_data = {
+&"RESET": SubResource("Animation_c8nfc"),
+&"show": SubResource("Animation_cgagh")
 }
 
 [node name="Game" type="Node" unique_id=1799291178]
@@ -505,7 +569,21 @@ text = "Accelerate to Start"
 label_settings = SubResource("LabelSettings_kb4no")
 horizontal_alignment = 1
 
+[node name="Message" type="Label" parent="InterfaceLayer/HUDMargin" unique_id=1777274972]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -90)
+offset_transform_position_ratio = Vector2(1, 0)
+text = "At the Speed of Light!"
+label_settings = SubResource("LabelSettings_cgagh")
+
 [node name="UIAnimation" type="AnimationPlayer" parent="InterfaceLayer" unique_id=827065810]
 unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_cgagh")
 autoplay = &"RESET"
+
+[node name="MessageAnimator" type="AnimationPlayer" parent="InterfaceLayer" unique_id=253532556]
+libraries/ = SubResource("AnimationLibrary_c8nfc")

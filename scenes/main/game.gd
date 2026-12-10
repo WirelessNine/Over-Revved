@@ -1,5 +1,13 @@
 extends Node
 
+const NITRO_MESSAGES: Array[String] = [
+	"Ludicrous Speed!",
+	"At the Speed of Light!",
+	"Cranked to 11!",
+	"Overcharged!",
+	"Lightning-fast!",
+]
+
 var spawn_points: Array[float] = [-128.0, -64.0, 0.0, 64.0, 128.0]
 
 var has_started: bool = false
@@ -16,6 +24,8 @@ var parallaxes: Array[Parallax2D]
 @onready var camera: ShakeCamera2D = %Camera
 
 @onready var ui_animation: AnimationPlayer = %UIAnimation
+@onready var message_animator: AnimationPlayer = $InterfaceLayer/MessageAnimator
+@onready var message_label: Label = %Message
 
 
 func _ready() -> void:
@@ -43,7 +53,8 @@ func _input(event: InputEvent) -> void:
 	elif event.is_action_pressed(&"restart"):
 		restart_game()
 
-	if event.is_action_pressed(&"nitro") and Globals.nitro >= 100.0:
+	if event.is_action_pressed(&"nitro") and Globals.nitro >= 100.0 and not player.is_nitro_active:
+		show_message(NITRO_MESSAGES.pick_random(), Color(0.28, 0.94, 1.0, 1.0))
 		player.is_nitro_active = true
 
 
@@ -88,6 +99,8 @@ func process_data(delta: float) -> void:
 		restart_game()
 
 	if Globals.distance_traveled >= Globals.get_next_checkpoint_distance():
+		show_message("Checkpoint Reached!", Color(0.837, 0.88, 0.361, 1.0))
+
 		Globals.checkpoint += 1
 		Globals.add_score()
 		Globals.add_time()
@@ -109,6 +122,7 @@ func start_game() -> void:
 	has_started = true
 
 	ui_animation.play(&"start")
+	show_message("Go!", Color(0.499, 0.88, 0.361, 1.0))
 
 	player.can_drive = true
 
@@ -130,6 +144,15 @@ func restart_game() -> void:
 
 	Globals.reset_data()
 	get_tree().reload_current_scene()
+
+
+func show_message(text: String, color: Color) -> void:
+	message_animator.stop()
+
+	message_label.text = text
+	message_label.label_settings.font_color = color
+
+	message_animator.play(&"show")
 
 
 func set_parallax_speed(value: float) -> void:

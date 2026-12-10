@@ -52,6 +52,10 @@ var game_started: bool = false
 @onready var highscore_label: Label = %Highscore
 
 
+func _ready() -> void:
+	reset_game()
+
+
 func _physics_process(delta: float) -> void:
 	_vehicle_process(delta)
 	_motion_process(delta)
@@ -101,12 +105,19 @@ func restart_game() -> void:
 
 	await Transition.transition_finished
 
+	highscore_label.text = "HIGHSCORE: %d" % highscore
+
+	reset_game()
+
+	Transition.fade_out()
+
+
+func reset_game() -> void:
 	ui_animation.play(&"RESET")
 	player_vehicle.reset()
 	player_vehicle.position.x = 0.0
-	highscore_label.text = "HIGHSCORE: %d" % highscore
-	time_left = 20.0
 
+	time_left = 15.0
 	score = 0
 	distance_traveled = 0
 	checkpoint = 1.0
@@ -120,8 +131,6 @@ func restart_game() -> void:
 
 	active_vehicles.clear()
 	active_checkpoints.clear()
-
-	Transition.fade_out()
 
 
 func set_highscore(value: int) -> void:

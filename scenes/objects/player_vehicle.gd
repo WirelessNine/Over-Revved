@@ -49,6 +49,8 @@ func reset() -> void:
 	steer_direction = 0.0
 	steer_force = 0.0
 
+	velocity = Vector2.ZERO
+
 
 func damage() -> void:
 	if is_immune or is_nitro_active:

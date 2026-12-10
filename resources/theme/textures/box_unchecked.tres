@@ -1,7 +1,0 @@
-[gd_resource type="AtlasTexture" format=3 uid="uid://1gqg7ggmcu0g"]
-
-[ext_resource type="Texture2D" uid="uid://d1h1hw1xx0qq0" path="res://project_template/assets/spritesheets/default_theme.png" id="1_clr7i"]
-
-[resource]
-atlas = ExtResource("1_clr7i")
-region = Rect2(80, 96, 16, 16)

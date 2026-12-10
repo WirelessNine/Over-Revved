@@ -11,7 +11,9 @@
 			"uuid": "f8860795-496e-4a22-9c69-8ee7c96ac140",
 			"title": "Todo",
 			"tasks": [
-				"0eed7798-a2cc-4328-8ecb-ba7e9d8d8166"
+				"0eed7798-a2cc-4328-8ecb-ba7e9d8d8166",
+				"48389fa1-5283-465d-80af-09a74a83dd57",
+				"f8edacf0-49b9-45df-b830-d66724114af7"
 			]
 		},
 		{
@@ -23,6 +25,7 @@
 			"uuid": "613b27a0-4d54-45a6-8ae2-1457b1e73ce1",
 			"title": "Done",
 			"tasks": [
+				"27418dd1-143e-47a5-bf55-e531bfc9f929",
 				"73a8556b-0470-498b-abba-ddca0a5b5386",
 				"58fe9af2-d633-405a-88d2-4cbe016fe2d5",
 				"b28874c9-5e3d-4962-83d4-b7cdf2bf85fd",
@@ -142,6 +145,27 @@
 		{
 			"uuid": "73a8556b-0470-498b-abba-ddca0a5b5386",
 			"title": "Add nitro",
+			"description": "",
+			"category": "e8e529e5-c25d-49d4-9b17-ec7629d5caac",
+			"steps": []
+		},
+		{
+			"uuid": "48389fa1-5283-465d-80af-09a74a83dd57",
+			"title": "Add vehicle explosions",
+			"description": "",
+			"category": "e8e529e5-c25d-49d4-9b17-ec7629d5caac",
+			"steps": []
+		},
+		{
+			"uuid": "f8edacf0-49b9-45df-b830-d66724114af7",
+			"title": "Add vfx",
+			"description": "",
+			"category": "e8e529e5-c25d-49d4-9b17-ec7629d5caac",
+			"steps": []
+		},
+		{
+			"uuid": "27418dd1-143e-47a5-bf55-e531bfc9f929",
+			"title": "Improve UI",
 			"description": "",
 			"category": "e8e529e5-c25d-49d4-9b17-ec7629d5caac",
 			"steps": []

@@ -22,9 +22,9 @@ distance = -163.0
 normal = Vector2(-1, 0)
 distance = -163.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_5j5yt"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_cgagh"]
 atlas = ExtResource("12_4b4yl")
-region = Rect2(21, 34, 9, 12)
+region = Rect2(33, 82, 14, 13)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_th5th"]
 atlas = ExtResource("12_4b4yl")
@@ -33,6 +33,19 @@ region = Rect2(16, 16, 16, 16)
 [sub_resource type="AtlasTexture" id="AtlasTexture_7smn1"]
 atlas = ExtResource("12_4b4yl")
 region = Rect2(16, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5j5yt"]
+atlas = ExtResource("12_4b4yl")
+region = Rect2(21, 34, 9, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kb4no"]
+atlas = ExtResource("12_4b4yl")
+region = Rect2(18, 50, 12, 12)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_5j5yt"]
+color = Color(0.078431375, 0.09411765, 0.18039216, 1)
+grow_begin = -2.0
+grow_end = -2.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ouso4"]
 atlas = ExtResource("12_4b4yl")
@@ -328,56 +341,21 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(151, 0)
 theme_type_variation = &"v_box_inner"
 
-[node name="PanelContainer2" type="PanelContainer" parent="UILayer/HUDMargin/HUDContainer" unique_id=875691377]
+[node name="HBoxContainer" type="HBoxContainer" parent="UILayer/HUDMargin/HUDContainer" unique_id=1514019067]
 layout_mode = 2
+theme_override_constants/separation = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="UILayer/HUDMargin/HUDContainer/PanelContainer2" unique_id=1793927613]
+[node name="Icon" type="TextureRect" parent="UILayer/HUDMargin/HUDContainer/HBoxContainer" unique_id=1459556605]
+self_modulate = Color(0.3019608, 0.9647059, 1, 1)
 layout_mode = 2
+size_flags_vertical = 4
+texture = SubResource("AtlasTexture_cgagh")
 
-[node name="Time" type="Label" parent="UILayer/HUDMargin/HUDContainer/PanelContainer2/HBoxContainer" unique_id=1052113676]
+[node name="NitroProgress" type="TextureProgressBar" parent="UILayer/HUDMargin/HUDContainer/HBoxContainer" unique_id=1347739545]
 unique_name_in_owner = true
-layout_mode = 2
-text = "8.88"
-
-[node name="Label" type="Label" parent="UILayer/HUDMargin/HUDContainer/PanelContainer2/HBoxContainer" unique_id=1411728436]
-self_modulate = Color(0.6392157, 0.654902, 0.7607843, 1)
+custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 size_flags_horizontal = 3
-text = "s"
-
-[node name="Icon" type="TextureRect" parent="UILayer/HUDMargin/HUDContainer/PanelContainer2/HBoxContainer" unique_id=1097885592]
-self_modulate = Color(0.6392157, 0.654902, 0.7607843, 1)
-layout_mode = 2
-size_flags_vertical = 4
-texture = SubResource("AtlasTexture_5j5yt")
-
-[node name="Checkpoint" type="Label" parent="UILayer/HUDMargin/HUDContainer/PanelContainer2/HBoxContainer" unique_id=46695865]
-unique_name_in_owner = true
-layout_mode = 2
-text = "1"
-horizontal_alignment = 1
-
-[node name="CheckpointProgress" type="TextureProgressBar" parent="UILayer/HUDMargin/HUDContainer" unique_id=444382464]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 10)
-layout_mode = 2
-size_flags_vertical = 4
-max_value = 1.0
-step = 0.001
-value = 0.15
-nine_patch_stretch = true
-stretch_margin_left = 3
-stretch_margin_top = 3
-stretch_margin_right = 3
-stretch_margin_bottom = 3
-texture_under = SubResource("AtlasTexture_th5th")
-texture_progress = SubResource("AtlasTexture_7smn1")
-tint_progress = Color(1, 0.84599996, 0.56, 1)
-
-[node name="NitroProgress" type="TextureProgressBar" parent="UILayer/HUDMargin/HUDContainer" unique_id=1347739545]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 10)
-layout_mode = 2
 size_flags_vertical = 4
 step = 0.001
 value = 0.15
@@ -390,20 +368,70 @@ texture_under = SubResource("AtlasTexture_th5th")
 texture_progress = SubResource("AtlasTexture_7smn1")
 tint_progress = Color(0.3, 0.96500003, 1, 1)
 
+[node name="PanelContainer2" type="PanelContainer" parent="UILayer/HUDMargin/HUDContainer" unique_id=875691377]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UILayer/HUDMargin/HUDContainer/PanelContainer2" unique_id=679105741]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UILayer/HUDMargin/HUDContainer/PanelContainer2/VBoxContainer" unique_id=1793927613]
+layout_mode = 2
+
+[node name="Time" type="Label" parent="UILayer/HUDMargin/HUDContainer/PanelContainer2/VBoxContainer/HBoxContainer" unique_id=1052113676]
+unique_name_in_owner = true
+layout_mode = 2
+text = "8.88"
+
+[node name="Label" type="Label" parent="UILayer/HUDMargin/HUDContainer/PanelContainer2/VBoxContainer/HBoxContainer" unique_id=1411728436]
+self_modulate = Color(0.6392157, 0.654902, 0.7607843, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "s"
+
+[node name="Icon" type="TextureRect" parent="UILayer/HUDMargin/HUDContainer/PanelContainer2/VBoxContainer/HBoxContainer" unique_id=1097885592]
+self_modulate = Color(0.6392157, 0.654902, 0.7607843, 1)
+layout_mode = 2
+size_flags_vertical = 4
+texture = SubResource("AtlasTexture_5j5yt")
+
+[node name="Checkpoint" type="Label" parent="UILayer/HUDMargin/HUDContainer/PanelContainer2/VBoxContainer/HBoxContainer" unique_id=46695865]
+unique_name_in_owner = true
+layout_mode = 2
+text = "1"
+horizontal_alignment = 1
+
+[node name="CheckpointProgress" type="TextureProgressBar" parent="UILayer/HUDMargin/HUDContainer/PanelContainer2/VBoxContainer" unique_id=1085725891]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 5)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.001
+value = 0.325
+nine_patch_stretch = true
+texture_under = SubResource("AtlasTexture_kb4no")
+texture_progress = SubResource("AtlasTexture_kb4no")
+tint_under = Color(0.078431375, 0.09411765, 0.18039216, 1)
+tint_progress = Color(1, 0.84599996, 0.56, 1)
+
 [node name="PanelContainer" type="PanelContainer" parent="UILayer/HUDMargin/HUDContainer" unique_id=1533006424]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="UILayer/HUDMargin/HUDContainer/PanelContainer" unique_id=1942661181]
+[node name="VBoxContainer" type="VBoxContainer" parent="UILayer/HUDMargin/HUDContainer/PanelContainer" unique_id=393371296]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UILayer/HUDMargin/HUDContainer/PanelContainer/VBoxContainer" unique_id=1942661181]
 layout_mode = 2
 alignment = 1
 
-[node name="Speed" type="Label" parent="UILayer/HUDMargin/HUDContainer/PanelContainer/HBoxContainer" unique_id=1477436955]
+[node name="Speed" type="Label" parent="UILayer/HUDMargin/HUDContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1477436955]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "120"
 
-[node name="Label" type="Label" parent="UILayer/HUDMargin/HUDContainer/PanelContainer/HBoxContainer" unique_id=912069514]
+[node name="Label" type="Label" parent="UILayer/HUDMargin/HUDContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=912069514]
 self_modulate = Color(0.6392157, 0.654902, 0.7607843, 1)
 layout_mode = 2
 size_flags_vertical = 8
@@ -411,56 +439,49 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(0, -2)
 text = "km/h"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="UILayer/HUDMargin/HUDContainer" unique_id=2121641714]
+[node name="HSeparator" type="HSeparator" parent="UILayer/HUDMargin/HUDContainer/PanelContainer/VBoxContainer" unique_id=399682450]
 layout_mode = 2
-theme_type_variation = &"h_box_inner"
+theme_override_constants/separation = 1
+theme_override_styles/separator = SubResource("StyleBoxLine_5j5yt")
 
-[node name="PanelContainer2" type="PanelContainer" parent="UILayer/HUDMargin/HUDContainer/HBoxContainer" unique_id=1905624940]
+[node name="HBoxContainer4" type="HBoxContainer" parent="UILayer/HUDMargin/HUDContainer/PanelContainer/VBoxContainer" unique_id=1453053870]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="UILayer/HUDMargin/HUDContainer/PanelContainer/VBoxContainer/HBoxContainer4" unique_id=1611415228]
 layout_mode = 2
 size_flags_horizontal = 3
-
-[node name="HBoxContainer" type="HBoxContainer" parent="UILayer/HUDMargin/HUDContainer/HBoxContainer/PanelContainer2" unique_id=1611415228]
-layout_mode = 2
 theme_override_constants/separation = 3
 
-[node name="Icon" type="TextureRect" parent="UILayer/HUDMargin/HUDContainer/HBoxContainer/PanelContainer2/HBoxContainer" unique_id=1048543198]
+[node name="Icon" type="TextureRect" parent="UILayer/HUDMargin/HUDContainer/PanelContainer/VBoxContainer/HBoxContainer4/HBoxContainer2" unique_id=1048543198]
 self_modulate = Color(0.6392157, 0.654902, 0.7607843, 1)
 layout_mode = 2
 size_flags_vertical = 4
 texture = SubResource("AtlasTexture_ouso4")
 
-[node name="DistanceTraveled" type="Label" parent="UILayer/HUDMargin/HUDContainer/HBoxContainer/PanelContainer2/HBoxContainer" unique_id=156419543]
+[node name="DistanceTraveled" type="Label" parent="UILayer/HUDMargin/HUDContainer/PanelContainer/VBoxContainer/HBoxContainer4/HBoxContainer2" unique_id=156419543]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
 offset_transform_position = Vector2(0, -2)
 text = "6.5K"
-horizontal_alignment = 1
-vertical_alignment = 1
 
-[node name="PanelContainer3" type="PanelContainer" parent="UILayer/HUDMargin/HUDContainer/HBoxContainer" unique_id=1180883061]
+[node name="HBoxContainer3" type="HBoxContainer" parent="UILayer/HUDMargin/HUDContainer/PanelContainer/VBoxContainer/HBoxContainer4" unique_id=376916431]
 layout_mode = 2
 size_flags_horizontal = 3
-
-[node name="HBoxContainer" type="HBoxContainer" parent="UILayer/HUDMargin/HUDContainer/HBoxContainer/PanelContainer3" unique_id=376916431]
-layout_mode = 2
 theme_override_constants/separation = 3
 
-[node name="Icon" type="TextureRect" parent="UILayer/HUDMargin/HUDContainer/HBoxContainer/PanelContainer3/HBoxContainer" unique_id=2051208899]
+[node name="Icon" type="TextureRect" parent="UILayer/HUDMargin/HUDContainer/PanelContainer/VBoxContainer/HBoxContainer4/HBoxContainer3" unique_id=2051208899]
 self_modulate = Color(0.6392157, 0.654902, 0.7607843, 1)
 layout_mode = 2
 size_flags_vertical = 4
 texture = SubResource("AtlasTexture_blune")
 
-[node name="Score" type="Label" parent="UILayer/HUDMargin/HUDContainer/HBoxContainer/PanelContainer3/HBoxContainer" unique_id=1625019827]
+[node name="Score" type="Label" parent="UILayer/HUDMargin/HUDContainer/PanelContainer/VBoxContainer/HBoxContainer4/HBoxContainer3" unique_id=1625019827]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(45, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 offset_transform_position = Vector2(0, -2)
 text = "40000"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="Highscore" type="Label" parent="UILayer/HUDMargin" unique_id=1067564601]
 unique_name_in_owner = true

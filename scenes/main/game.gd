@@ -24,7 +24,8 @@ var parallaxes: Array[Parallax2D]
 @onready var camera: ShakeCamera2D = %Camera
 
 @onready var ui_animation: AnimationPlayer = %UIAnimation
-@onready var message_animator: AnimationPlayer = $InterfaceLayer/MessageAnimator
+@onready var message_animator: AnimationPlayer = %MessageAnimator
+
 @onready var message_label: Label = %Message
 
 
@@ -174,6 +175,9 @@ func update_camera(delta: float) -> void:
 
 	var nitro_clamped_speed: float = clampf(player.speed, 1300.0, 1800.0)
 	var target_shake: float = remap(nitro_clamped_speed, 1300.0, 1800.0, 0.0, 4.0)
+
+	if player.speed > 1300.0:
+		target_zoom = 0.7
 
 	var weight: float = 1.0 - exp(-6.0 * delta)
 	camera.zoom = camera.zoom.lerp(Vector2.ONE * target_zoom, weight)

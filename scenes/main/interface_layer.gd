@@ -21,6 +21,9 @@ const HIGHSCORE_STRING: String = "HIGHSCORE: %d"
 @onready var distance_traveled_label: Label = %DistanceTraveled
 @onready var score_label: Label = %Score
 
+@onready var speed_animator: AnimationPlayer = %SpeedAnimator
+@onready var time_animator: AnimationPlayer = %TimeAnimator
+
 
 func _ready() -> void:
 	highscore_label.text = HIGHSCORE_STRING % Globals.highscore
@@ -32,6 +35,16 @@ func _physics_process(_delta: float) -> void:
 		if not player.is_nitro_active
 		else (player.speed / 2.0)
 	)
+
+	if player_speed > 300.0 and not speed_animator.current_animation == &"shake":
+		speed_animator.play(&"shake")
+	elif player_speed <= 300.0 and not speed_animator.current_animation == &"RESET":
+		speed_animator.play(&"RESET")
+
+	if Globals.time_left <= 3.0 and not time_animator.current_animation == &"pulse":
+		time_animator.play(&"pulse")
+	elif Globals.time_left > 3.0 and not time_animator.current_animation == &"RESET":
+		time_animator.play(&"RESET")
 
 	speed_label.text = NUMBER_STRING % player_speed
 	distance_traveled_label.text = number_abv(Globals.distance_traveled)

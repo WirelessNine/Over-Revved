@@ -60,7 +60,6 @@ func damage() -> void:
 	is_immune = true
 
 	animation.play(&"immunity")
-
 	await get_tree().create_timer(1.0).timeout
 
 	is_slowed_down = false
@@ -136,5 +135,8 @@ func _on_hit_box_area_entered(area: Area2D) -> void:
 
 	if not is_immune:
 		area.explode()
+
+		var camera: ShakeCamera2D = get_viewport().get_camera_2d()
+		camera.shake_strength = 15.0
 
 	damage()

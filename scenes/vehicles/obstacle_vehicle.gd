@@ -34,9 +34,9 @@ func explode() -> void:
 	particles.emitting = true
 
 	#await particles.finished
+
+
 #
 #queue_free()
-
-
 func randomize_stats() -> void:
 	sprite.texture = variants.pick_random()

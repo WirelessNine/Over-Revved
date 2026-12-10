@@ -19,14 +19,13 @@
 		{
 			"uuid": "155b1aa9-1a26-4184-8f78-f88fd796ed73",
 			"title": "Doing",
-			"tasks": [
-				"53b0c508-2e54-4917-9e46-44e45713ddd9"
-			]
+			"tasks": []
 		},
 		{
 			"uuid": "613b27a0-4d54-45a6-8ae2-1457b1e73ce1",
 			"title": "Done",
 			"tasks": [
+				"53b0c508-2e54-4917-9e46-44e45713ddd9",
 				"27418dd1-143e-47a5-bf55-e531bfc9f929",
 				"73a8556b-0470-498b-abba-ddca0a5b5386",
 				"58fe9af2-d633-405a-88d2-4cbe016fe2d5",

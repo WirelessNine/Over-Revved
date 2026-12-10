@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://c6fqtqakyqqdf" path="res://resources/textures/environment/sidewalk.tres" id="8_oxav3"]
 [ext_resource type="PackedScene" uid="uid://byavwjynldan" path="res://scenes/vehicles/player.tscn" id="9_6lv7u"]
 [ext_resource type="Script" uid="uid://8bkh2ewq15o0" path="res://scenes/main/interface_layer.gd" id="10_8k4wh"]
+[ext_resource type="Script" uid="uid://beo13hfu35oni" path="res://scenes/main/camera.gd" id="11_kb4no"]
 [ext_resource type="Theme" uid="uid://dks52fsv3f182" path="res://resources/theme/default.tres" id="11_mg4hm"]
 [ext_resource type="Texture2D" uid="uid://d1h1hw1xx0qq0" path="res://assets/spritesheets/default_theme.png" id="12_4b4yl"]
 
@@ -316,6 +317,7 @@ position = Vector2(-1, 4)
 unique_name_in_owner = true
 position = Vector2(0, -100)
 process_callback = 0
+script = ExtResource("11_kb4no")
 
 [node name="InterfaceLayer" type="CanvasLayer" parent="." unique_id=1487102260]
 unique_name_in_owner = true

@@ -13,7 +13,7 @@ var parallaxes: Array[Parallax2D]
 @onready var parallax_root: Node2D = %ParallaxRoot
 
 @onready var player: Player2D = %Player
-@onready var camera: Camera2D = %Camera
+@onready var camera: ShakeCamera2D = %Camera
 
 @onready var ui_animation: AnimationPlayer = %UIAnimation
 
@@ -146,11 +146,15 @@ func get_next_vehicle_spawn_distance() -> float:
 func update_camera(delta: float) -> void:
 	var clamped_speed: float = clampf(player.speed, 500.0, 850.0)
 	var target_zoom: float = remap(clamped_speed, 500.0, 850.0, 1.0, 0.8)
-	var target_offset: float = remap(clamped_speed, 500.0, 850.0, 0.0, -68.0)
+	var target_offset: float = remap(clamped_speed, 500.0, 850.0, 0.0, -68.0) - 100.0
+
+	var nitro_clamped_speed: float = clampf(player.speed, 1300.0, 1800.0)
+	var target_shake: float = remap(nitro_clamped_speed, 1300.0, 1800.0, 0.0, 4.0)
 
 	var weight: float = 1.0 - exp(-6.0 * delta)
 	camera.zoom = camera.zoom.lerp(Vector2.ONE * target_zoom, weight)
-	camera.offset.y = lerpf(camera.offset.y, target_offset, weight)
+	camera.position.y = lerpf(camera.position.y, target_offset, weight)
+	camera.constant_shake = target_shake
 
 
 func spawn_vehicle(pos: float) -> void:

@@ -13,7 +13,11 @@ config_version=5
 config/name="Over Revved"
 run/main_scene="uid://cagoyj0d2o28a"
 config/features=PackedStringArray("4.8", "GL Compatibility")
+boot_splash/bg_color=Color(0.105882354, 0.12156863, 0.12941177, 1)
+boot_splash/stretch_mode=0
+boot_splash/image="uid://4cifhpiw6bup"
 config/icon="res://icon.svg"
+boot_splash/minimum_display_time=2000
 
 [autoload]
 

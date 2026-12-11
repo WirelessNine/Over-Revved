@@ -177,4 +177,8 @@ func _on_hit_box_area_entered(area: Area2D) -> void:
 		var camera: ShakeCamera2D = get_viewport().get_camera_2d()
 		camera.shake_strength = 15.0
 
+		if is_nitro_active:
+			Globals.score += 10
+			Globals.update_highscore()
+
 	damage()

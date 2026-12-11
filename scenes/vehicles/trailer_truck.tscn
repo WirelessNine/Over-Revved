@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bmoc07ak7pcfm" path="res://scenes/components/explosion_particles.tscn" id="6_6if36"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hwcaa"]
-size = Vector2(28, 194)
+size = Vector2(36, 194)
 
 [node name="TrailerTruck" type="Area2D" unique_id=395777056 node_paths=PackedStringArray("sprite", "particles")]
 collision_layer = 4

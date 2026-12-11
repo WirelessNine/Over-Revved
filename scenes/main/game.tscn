@@ -20,6 +20,8 @@
 [ext_resource type="AudioStream" uid="uid://vmq2e11klhjw" path="res://assets/audio/nitro_random.tres" id="17_oxcik"]
 [ext_resource type="AudioStream" uid="uid://dkllavxb3fv3x" path="res://assets/audio/nitro_charged_random.tres" id="18_obhq2"]
 [ext_resource type="AudioStream" uid="uid://dp1asummtni3e" path="res://assets/audio/source/time.wav" id="19_oxav3"]
+[ext_resource type="Material" uid="uid://cm4qepynfsngj" path="res://resources/particles/nitro_particles.tres" id="21_mg4hm"]
+[ext_resource type="Material" uid="uid://ddlmjpsftqmc" path="res://resources/particles/explosion_particles.tres" id="22_4b4yl"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_b1x3f"]
 normal = Vector2(1, 0)
@@ -475,6 +477,11 @@ position = Vector2(464, -130)
 texture = ExtResource("8_oxav3")
 centered = false
 
+[node name="Right6" type="Sprite2D" parent="ParallaxRoot/Sidewalk" unique_id=185543038]
+position = Vector2(512, -130)
+texture = ExtResource("8_oxav3")
+centered = false
+
 [node name="Left" type="Sprite2D" parent="ParallaxRoot/Sidewalk" unique_id=259498743]
 position = Vector2(-320, -130)
 texture = ExtResource("8_oxav3")
@@ -501,6 +508,12 @@ flip_h = true
 
 [node name="Left5" type="Sprite2D" parent="ParallaxRoot/Sidewalk" unique_id=1756215977]
 position = Vector2(-512, -130)
+texture = ExtResource("8_oxav3")
+centered = false
+flip_h = true
+
+[node name="Left6" type="Sprite2D" parent="ParallaxRoot/Sidewalk" unique_id=1641084470]
+position = Vector2(-560, -130)
 texture = ExtResource("8_oxav3")
 centered = false
 flip_h = true
@@ -765,3 +778,11 @@ stream = ExtResource("18_obhq2")
 
 [node name="TimeSFX" type="AudioStreamPlayer" parent="." unique_id=807246671]
 pitch_scale = 2.0
+
+[node name="PreloadParticleNitro" type="GPUParticles2D" parent="." unique_id=808140897]
+position = Vector2(-889, -275)
+process_material = ExtResource("21_mg4hm")
+
+[node name="PreloadParticleFire" type="GPUParticles2D" parent="." unique_id=59537881]
+position = Vector2(-1010, -276)
+process_material = ExtResource("22_4b4yl")

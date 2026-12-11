@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://yih61bt6agdw" path="res://resources/textures/vehicles/pink_car_03.tres" id="5_sa1hf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hwcaa"]
-size = Vector2(28, 72)
+size = Vector2(36, 72)
 
 [node name="Truck" type="Area2D" unique_id=395777056 node_paths=PackedStringArray("sprite", "particles")]
 collision_layer = 4

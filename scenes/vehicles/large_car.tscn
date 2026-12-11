@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cbc061kqobt3k" path="res://resources/textures/vehicles/green_car_02.tres" id="5_ks8fp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hwcaa"]
-size = Vector2(24, 65)
+size = Vector2(29, 65)
 
 [node name="LargeCar" type="Area2D" unique_id=395777056 node_paths=PackedStringArray("sprite", "particles")]
 collision_layer = 4
@@ -22,7 +22,7 @@ metadata/_custom_type_script = "uid://bwmfgakmjoxqo"
 texture = ExtResource("5_ks8fp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1865078653]
-position = Vector2(0, -0.5)
+position = Vector2(0.5, -0.5)
 shape = SubResource("RectangleShape2D_hwcaa")
 
 [node name="Explosion" parent="." unique_id=201951217 instance=ExtResource("5_i5fx1")]

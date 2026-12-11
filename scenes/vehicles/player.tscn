@@ -12,7 +12,7 @@
 size = Vector2(31, 71)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cexsg"]
-size = Vector2(26, 60)
+size = Vector2(29, 60)
 
 [sub_resource type="Animation" id="Animation_cexsg"]
 length = 0.001
@@ -85,7 +85,7 @@ collision_layer = 0
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1882720093]
-position = Vector2(0, -4)
+position = Vector2(0.5, -4)
 shape = SubResource("RectangleShape2D_cexsg")
 
 [node name="Explosion" parent="." unique_id=201951217 instance=ExtResource("4_hdkfc")]

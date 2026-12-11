@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bmoc07ak7pcfm" path="res://scenes/components/explosion_particles.tscn" id="5_pqc52"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hwcaa"]
-size = Vector2(20, 51)
+size = Vector2(26, 51)
 
 [node name="SmallCar" type="Area2D" unique_id=395777056 node_paths=PackedStringArray("sprite", "particles")]
 collision_layer = 4

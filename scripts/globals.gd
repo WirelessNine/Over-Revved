@@ -31,6 +31,15 @@ var nitro: float = 0.0
 var highscore: int = 0
 
 
+func _ready() -> void:
+	var player := AudioStreamPlayer.new()
+	add_child(player)
+
+	player.stream = load("uid://dy5q1fhltjusf")
+	player.volume_db = -5.0
+	player.play()
+
+
 func update_highscore() -> void:
 	highscore = maxi(score, highscore)
 

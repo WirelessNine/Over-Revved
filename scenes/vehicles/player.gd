@@ -38,12 +38,15 @@ var is_dead: bool = false
 @onready var nitro_particles: GPUParticles2D = %Nitro
 @onready var animation: AnimationPlayer = %Animation
 @onready var explosion_sfx: AudioStreamPlayer = %ExplosionSFX
+@onready var nitro_sfx: AudioStreamPlayer = %NitroSFX
+@onready var drive_sfx: AudioStreamPlayer = %DriveSFX
 
 
 func _physics_process(delta: float) -> void:
 	_handle_acceleration(delta)
 	_handle_steering(delta)
 	_handle_visuals(delta)
+	_handle_audio()
 
 	move_and_slide()
 
@@ -151,6 +154,13 @@ func _handle_visuals(delta: float) -> void:
 	body.rotation = lerp_angle(body.rotation, target_body_rotation, body_weight)
 
 	nitro_particles.emitting = is_nitro_active
+
+
+func _handle_audio() -> void:
+	nitro_sfx.playing = is_nitro_active
+
+	var clamped_speed: float = clampf(speed, 0.0, 600.0)
+	drive_sfx.volume_db = remap(clamped_speed, 0.0, 600.0, -25.0, -4.0)
 
 
 func _on_animation_animation_finished() -> void:

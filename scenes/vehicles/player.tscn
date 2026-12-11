@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bmoc07ak7pcfm" path="res://scenes/components/explosion_particles.tscn" id="4_hdkfc"]
 [ext_resource type="Material" uid="uid://cm4qepynfsngj" path="res://resources/particles/nitro_particles.tres" id="5_h6q7k"]
 [ext_resource type="AudioStream" uid="uid://c770jfug28aqn" path="res://assets/audio/explosion_random.tres" id="6_u8w5x"]
+[ext_resource type="AudioStream" uid="uid://b1nvxwhrrj407" path="res://assets/audio/source/nitro_active.wav" id="7_4xmls"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nlw5g"]
 size = Vector2(31, 71)
@@ -106,7 +107,19 @@ libraries/ = SubResource("AnimationLibrary_qp75h")
 [node name="ExplosionSFX" type="AudioStreamPlayer" parent="." unique_id=1978415404]
 unique_name_in_owner = true
 stream = ExtResource("6_u8w5x")
-max_polyphony = 3
+
+[node name="NitroSFX" type="AudioStreamPlayer" parent="." unique_id=1999389243]
+unique_name_in_owner = true
+stream = ExtResource("7_4xmls")
+volume_db = -6.0
+pitch_scale = 1.4
+
+[node name="DriveSFX" type="AudioStreamPlayer" parent="." unique_id=950296210]
+unique_name_in_owner = true
+stream = ExtResource("7_4xmls")
+volume_db = -25.0
+pitch_scale = 0.4
+autoplay = true
 
 [connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered"]
 [connection signal="animation_finished" from="Animation" to="." method="_on_animation_animation_finished" unbinds=1]

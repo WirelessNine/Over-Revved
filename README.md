@@ -10,6 +10,8 @@ You must drive quickly to reach the checkpoints before the time runs out! The mo
 
 # How to Play
 
+Link: https://wirelessnine.itch.io/over-revved
+
 Use A and D to steer, W to accelerate and Shift to activate nitro and go extremely fast! You must reach checkpoints in time to not blow up!
 
 
